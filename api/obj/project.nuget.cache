@@ -1,20 +1,20 @@
 {
   "version": 2,
-  "dgSpecHash": "peE47gkSukQ=",
+  "dgSpecHash": "757bclx/pA4=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Mal\\Documents\\GitHub\\StudyPet\\api\\api.csproj",
+  "projectFilePath": "C:\\Users\\Andre\\VSCode Projects\\StudyPet\\api\\api.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Mal\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.5\\microsoft.aspnetcore.openapi.10.0.5.nupkg.sha512",
-    "C:\\Users\\Mal\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512"
+    "C:\\Users\\Andre\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.5\\microsoft.aspnetcore.openapi.10.0.5.nupkg.sha512",
+    "C:\\Users\\Andre\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512"
   ],
   "logs": [
     {
       "code": "NU1903",
       "level": "Warning",
       "message": "Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
-      "projectPath": "C:\\Users\\Mal\\Documents\\GitHub\\StudyPet\\api\\api.csproj",
+      "projectPath": "C:\\Users\\Andre\\VSCode Projects\\StudyPet\\api\\api.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\Mal\\Documents\\GitHub\\StudyPet\\api\\api.csproj",
+      "filePath": "C:\\Users\\Andre\\VSCode Projects\\StudyPet\\api\\api.csproj",
       "libraryId": "Microsoft.OpenApi",
       "targetGraphs": [
         "net10.0"

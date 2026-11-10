@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net10.0": {
       "Microsoft.AspNetCore.OpenApi/10.0.5": {
@@ -83,19 +83,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Mal\\.nuget\\packages\\": {}
+    "C:\\Users\\Andre\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Mal\\Documents\\GitHub\\StudyPet\\api\\api.csproj",
+      "projectUniqueName": "C:\\Users\\Andre\\VSCode Projects\\StudyPet\\api\\api.csproj",
       "projectName": "api",
-      "projectPath": "C:\\Users\\Mal\\Documents\\GitHub\\StudyPet\\api\\api.csproj",
-      "packagesPath": "C:\\Users\\Mal\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Mal\\Documents\\GitHub\\StudyPet\\api\\obj\\",
+      "projectPath": "C:\\Users\\Andre\\VSCode Projects\\StudyPet\\api\\api.csproj",
+      "packagesPath": "C:\\Users\\Andre\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Andre\\VSCode Projects\\StudyPet\\api\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Mal\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\Andre\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -105,6 +105,7 @@
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {}
         }
@@ -119,10 +120,11 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.200"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net10.0": {
+        "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
           "Microsoft.AspNetCore.OpenApi": {
@@ -149,7 +151,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
