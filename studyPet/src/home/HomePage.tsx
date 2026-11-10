@@ -141,7 +141,7 @@ return(
 
                     <img src="/images/progress-books.webp" className="progress-picture" alt="A picture of books" />
 
-                    <p> @Model.CompletedModules/@Model.TotalModules Modules Completed</p>
+                    <p> 4/12 modules completed</p>
                     {/*
                     @{
                         double progressPercent = 0;
