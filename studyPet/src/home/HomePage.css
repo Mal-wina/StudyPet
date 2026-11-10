@@ -1,0 +1,383 @@
+.dashboard {
+    font-family: "Cinzel", serif;
+}
+/* module section on the dashboard */
+.module-journey{
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 6px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.module-header {
+    margin-bottom: 20px;
+}
+
+.module-header ::deep h2 {
+    font-size: 20px;
+    color: #D9C8A4;
+    margin: 6px 0 0 0;
+}
+
+.modules {
+    display:grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap:10px;
+    padding-right: 200px;
+}
+
+.modules ::deep a {
+    text-decoration: none;
+}
+
+.modules ::deep .module-card{
+    text-align: center;
+    background-color: #1D1B38;
+    border:1px solid #E0A93B;
+    border-radius: 5px;
+    padding: 8px 5px;
+}
+
+
+.module-number {
+    font-size: 20px;
+    color: #F1D79C;
+    margin-bottom: 5px;
+}
+
+.module-card i{
+    color: #E0A93B;
+    font-size: 22px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.module-card p{
+    margin: 0;
+    color: #F3E8D0;
+    font-size:12px;
+}
+
+.module-picture{
+    position: absolute;
+    right:0;
+    bottom: 0;
+    width:200px;
+}
+
+.module-picture img{
+    width: 100%;
+}
+ /* dashboard layout */ 
+
+.dashboard-top-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap:14px;
+    margin-top: 14px;
+}
+
+.dashboard-bottom-row{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:14px;
+    margin-top: 14px;
+}
+
+.dashboard-bottom-row,
+.dashboard-top-row {
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* shared styles */
+.pet-main-page,
+.leaderboard-dashboard,
+.progress-dashboard,
+.achievements-dashboard, 
+.daily-quests-dashboard {
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 7px;
+    padding: 14px;
+}
+
+.progress-dashboard,
+.achievements-dashboard, 
+.daily-quests-dashboard {
+    padding: 14px;
+}
+
+.pet-main-page h2,
+.leaderboard-dashboard h2,
+.progress-dashboard h2,
+.achievements-dashboard h2, 
+.daily-quests-dashboard h2{
+    margin-top: 0;
+    color: #F1D79C;
+}
+
+/* pet section on dashboard */
+.pet-main-page {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.pet-image {
+    width: 150px;
+    max-width: 150px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.pet-weight {
+    color: #D9C8A4;
+    margin: 0 0 8px 0;
+    font-size:20px;
+}
+
+.feed-cost {
+    color:#E0A93B;
+    font-size: 18px;
+    margin: 0 0 8px 0;
+}
+
+/* leaderboard on dashboard */
+
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    background-color: #1D1B38;
+    border: 1px solid #4A355E;
+    padding:  6px 0;
+    margin-bottom: 10px;
+}
+
+.rank {
+    color: #E0A93B;
+    font-size: 24px;
+    padding-left: 10px;
+}
+
+.pet-name {
+    color: #F3E8D0;
+    font-size: 17px;
+}
+
+.pet-weight-rank {
+    color: #F1D79C;
+    font-size: 17px;
+    padding-right: 10px;
+}
+
+.leaderboard-dashboard ::deep .all-buttons {
+    display: block;
+    margin-left: auto;
+    width: fit-content;
+}
+
+/* progress on dashboard */
+
+.progress-dashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.progress-dashboard p {
+    text-align: center;
+    color: #D9C8A4;
+    margin: 6px 0 10px 0;
+    font-size: 20px;
+}
+
+.progress-picture {
+    width: 130px;
+    max-width: 140px;
+    height: auto;
+    margin-bottom: 8px;
+}
+
+.player-progress {
+    width: 80%;
+    height: 18px;
+    margin: 0 auto;
+    background-color: #32214F;
+    border: 1px solid #6A4779;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.player-progress .progress-bar {
+    height: 100%;
+    background-color: #E0A93B;
+}
+
+/* daily quests */
+
+
+.daily-quests-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quest-item {
+    display: flex;
+    align-items: center;
+    background-color: #1D1B38;
+    border: 1px solid #4A355E;
+    border-radius: 6px;
+    padding: 7px 10px;
+    gap: 10px;
+}
+
+.quest-item p {
+    margin: 0;
+    color: #F3E8D0;
+}
+
+.quest-item span {
+    color: #E0A93B;
+    font-size: 18px;
+}
+
+.quest-reward {
+    color: #E0A93B;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.quest-picture{
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.quest-info{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.quest-title {
+    margin: 0;
+    color: #F3E8D0;
+    font-size: 20px;
+}
+
+.quest-progress {
+    margin: 4px 0 0 0;
+    color: #B8A8C9;
+    font-size: 19px;
+}
+
+/* achievement section on dashboard */ 
+
+
+.achievement-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.achievement-card {
+    background-color:  #1D1B38;
+    border:1px solid #4A355E;
+    border-radius: 7px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.achievement-image {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+}
+
+.achievement-card h3 {
+    margin: 5px 0 2px 0;
+    color: #F1D79C;
+    font-size: 16px;
+}
+
+.achievement-button {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+
+/* responsive on different screens */
+
+@media (max-width: 1200px) {
+    .module-picture{
+        display: none;
+    }
+
+    .modules {
+        grid-template-columns: repeat(6, 1fr);
+        padding-right: 0;
+    }
+
+    .dashboard-top-row {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-bottom-row {
+        grid-template-columns: 1fr;
+    }
+
+    .achievements-dashboard {
+        grid-template-columns:  1/3;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .module-journey {
+        padding: 16px;   
+    }
+
+    .modules {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-right: 0;
+        justify-content: center;
+    }
+
+    .module-card {
+        width: 70px;
+        margin: 0;
+    }
+
+    .module-picture{
+        display: none;
+    }
+
+    .dashboard-top-row,
+    .dashboard-bottom-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 16px;
+    }
+
+    .pet-image {
+        width: 170px;
+    }
+}
