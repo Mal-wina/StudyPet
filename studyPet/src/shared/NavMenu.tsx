@@ -20,13 +20,13 @@ function NavMenu({
 
     return (
         <>
-        <button className={'mobile-menu ${menuOpen ? "open" : ""}'}
+        <button className={`mobile-menu ${menuOpen ? "open" : ""}`}
         onClick={() => setMenuOpen(!menuOpen)}
         >
             <i className="bi bi-list"></i>
         </button>
 
-        <aside className={'sidebar ${menuOpen ? "open" : ""}'}>
+        <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
 
                 <div className="sidebar-top">
                     <div className="logo">
