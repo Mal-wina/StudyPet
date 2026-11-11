@@ -44,6 +44,18 @@ return(
 
         <section className="dashboard-top-row">
                 <section className="pet-main-page">
+
+                <img src="/images/Wolf.png" className="pet-image"alt="Students Pet" />
+                    <h2>Terry the Fox</h2>
+                    <p className="pet-weight">Weight: 10.0 kg</p>
+                    <p className="feed-cost">
+                    <i className="bi bi-coin"></i>
+                        Costs 10 coins
+                    </p>
+                    <button type="submit" className="all-buttons">
+                        Feed Terry
+                    </button>
+                    
                 {/*
                 @if (TempData["FeedError"] is string feedError)
                 {
@@ -79,6 +91,32 @@ return(
             </section> 
             <section className="leaderboard-dashboard">
                 <h2>Leaderboard</h2>
+                <div className="leaderboard-row">
+                        <span className="rank">1</span>
+                        <span className="pet-name">Kevin</span>
+                        <span className="pet-weight-rank">500 kg</span>
+                    </div> 
+                <div className="leaderboard-row">
+                        <span className="rank">2</span>
+                        <span className="pet-name">Stuart</span>
+                        <span className="pet-weight-rank">500 kg</span>
+                    </div> 
+                <div className="leaderboard-row">
+                        <span className="rank">3</span>
+                        <span className="pet-name">Bob</span>
+                        <span className="pet-weight-rank">500 kg</span>
+                    </div> 
+                <div className="leaderboard-row">
+                        <span className="rank">4</span>
+                        <span className="pet-name">Otto</span>
+                        <span className="pet-weight-rank">500 kg</span>
+                    </div> 
+                <div className="leaderboard-row">
+                        <span className="rank">5</span>
+                        <span className="pet-name">Mel</span>
+                        <span className="pet-weight-rank">500 kg</span>
+                    </div> 
+                
                 {/*
                 @{
                     int rank = 1;
@@ -100,6 +138,31 @@ return(
             
             <section className="daily-quests-dashboard">
                 <h2>Daily Quests</h2>
+                <div className="quest-item">
+                <img src="images/quest-1.webp" className="quest-picture" alt="quest-picture"/>
+                    <div className="quest-info">
+                        <p className="quest-title">First steps!</p>
+                        <p>Took your first steps!</p>
+                        <p className="quest-progress">1 / 5 done</p>
+                    </div>
+                    <span className="quest-reward">+10
+                        <i className="bi bi-coin"></i>
+                    </span>
+                </div>
+                <div className="quest-item">
+                <img src="images/quest-2.webp" className="quest-picture" alt="quest-picture"/>
+                    <div className="quest-info">
+                        <p className="quest-title">Last steps!</p>
+                        <p>Kill your pet</p>
+                        <p className="quest-progress">Do it</p>
+                    </div>
+                    <span className="quest-reward">+5000
+                        <i className="bi bi-coin"></i>
+                    </span>
+                </div>
+            
+            
+            
             {/*
             @foreach (var uq in Model.UserQuests)
             {
