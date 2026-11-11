@@ -2,6 +2,11 @@ import './HomePage.css'
 
 function HomePage(){
     const modules = [1,2,3,4,5,6,7,8,9]
+    const leaders = [{rank: 1, petName: "Kevin", weight: 500}, 
+        {rank: 2, petName: "Stuart", weight: 450}, 
+        {rank: 3, petName: "Bob", weight: 449},
+        {rank: 4, petName: "Otto", weight: 430},
+        {rank: 5, petName: "Mel", weight: 400}]
 return(
     <section className="dashboard">
         <section className="module-journey">
@@ -91,31 +96,15 @@ return(
             </section> 
             <section className="leaderboard-dashboard">
                 <h2>Leaderboard</h2>
-                <div className="leaderboard-row">
-                        <span className="rank">1</span>
-                        <span className="pet-name">Kevin</span>
-                        <span className="pet-weight-rank">500 kg</span>
-                    </div> 
-                <div className="leaderboard-row">
-                        <span className="rank">2</span>
-                        <span className="pet-name">Stuart</span>
-                        <span className="pet-weight-rank">500 kg</span>
-                    </div> 
-                <div className="leaderboard-row">
-                        <span className="rank">3</span>
-                        <span className="pet-name">Bob</span>
-                        <span className="pet-weight-rank">500 kg</span>
-                    </div> 
-                <div className="leaderboard-row">
-                        <span className="rank">4</span>
-                        <span className="pet-name">Otto</span>
-                        <span className="pet-weight-rank">500 kg</span>
-                    </div> 
-                <div className="leaderboard-row">
-                        <span className="rank">5</span>
-                        <span className="pet-name">Mel</span>
-                        <span className="pet-weight-rank">500 kg</span>
-                    </div> 
+
+                {leaders.map((leader) => (
+                    <div className="leaderboard-row">
+                        <span className="rank">{leader.rank}</span>
+                        <span className="pet-name">{leader.petName}</span>
+                        <span className="pet-weight-rank">{leader.weight} kg</span>
+                    </div>
+                ))}
+                
                 
                 {/*
                 @{
