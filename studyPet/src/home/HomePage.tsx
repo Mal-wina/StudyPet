@@ -1,6 +1,7 @@
 import './HomePage.css'
 
 function HomePage(){
+    const modules = [1,2,3,4,5,6,7,8,9]
 return(
     <section className="dashboard">
         <section className="module-journey">
@@ -9,6 +10,13 @@ return(
             </div>
 
             <div className="modules">
+                {modules.map((index) => (
+                    <a key={index} href={`/modules/${index}`} className="module-card">
+                    <span className="module-number">{index}</span>
+                    <i className="bi bi-code-slash"></i>
+                    <p>Module</p>
+                </a>
+                ))}
 
                 {/*@{
                     int moduleNumber = 1;
@@ -192,35 +200,6 @@ return(
                     View more...</a>
                 </div>
             </section>    
-        <section className="achievements-dashboard">
-            <h2>Achievements</h2>
-
-            <div className="achievement-list">
-                <div className="achievement">
-                    <div className="achievement-icon">
-                        <img src="/images/achievement1.png" alt="First Steps badge" />
-                    </div>
-                    <h3>First Steps</h3>
-                    <p>Create Your Pet</p>
-                </div>
-
-                <div className="achievement">
-                    <div className="achievement-icon">
-                        <img src="/images/achievement2.png" alt="Study Master badge" />
-                    </div>
-                    <h3>Study Master</h3>
-                    <p>Complete a Module</p>
-                </div>
-
-                <div className="achievement">
-                    <div className="achievement-icon">
-                        <img src="/images/achievement3.png" alt="Dedicated Learner badge" />
-                    </div>
-                    <h3>Dedicated Learner</h3>
-                    <p>Complete a Daily Quest</p>
-                </div>
-            </div>
-            </section>
         </section>
     </section>
     )
