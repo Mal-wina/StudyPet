@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import HomePage from './home/HomePage'
 import './App.css'
+import NavMenu from './shared/NavMenu'
 
 
 const queryClient = new QueryClient()
