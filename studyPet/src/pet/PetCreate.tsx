@@ -3,8 +3,6 @@ import './pet.css'
 function PetCreate(){
 
 return(
-    <>
-<link rel="stylesheet" href="~/css/pet.css" asp-append-version="true" />
 <section className="pet-page">
     <section className="pet-card">
         <h1>Create Pet</h1>
@@ -46,7 +44,6 @@ return(
         </form>
     </section>
 </section>
-</>
 )
 };
 

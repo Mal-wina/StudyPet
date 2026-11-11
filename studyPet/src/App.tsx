@@ -3,7 +3,9 @@ import HomePage from './home/HomePage'
 import './App.css'
 import NavMenu from './shared/NavMenu'
 import LeaderboardPage from './leaderboard/LeaderboardPage';
+import Pet from './pet/Pet';
 import PetCreate from './pet/PetCreate';
+import PetDelete from './pet/PetDelete';
 
 
 function App() {
@@ -26,7 +28,9 @@ function App() {
           <main className="page-content">
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route path="pet" element={<PetCreate />} />
+              <Route path="pet" element={<Pet />} />
+              <Route path="pet/create" element={<PetCreate />} />
+              <Route path="pet/delete" element={<PetDelete />} />
               <Route path="/leaderboard"
               element={
                 <LeaderboardPage
