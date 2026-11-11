@@ -15,7 +15,7 @@
     margin-bottom: 20px;
 }
 
-.module-header ::deep h2 {
+.module-header h2 {
     font-size: 20px;
     color: #D9C8A4;
     margin: 6px 0 0 0;
@@ -28,11 +28,11 @@
     padding-right: 200px;
 }
 
-.modules ::deep a {
+.modules a {
     text-decoration: none;
 }
 
-.modules ::deep .module-card{
+.modules .module-card{
     text-align: center;
     background-color: #1D1B38;
     border:1px solid #E0A93B;
@@ -178,7 +178,7 @@
     padding-right: 10px;
 }
 
-.leaderboard-dashboard ::deep .all-buttons {
+.leaderboard-dashboard .all-buttons {
     display: block;
     margin-left: auto;
     width: fit-content;
