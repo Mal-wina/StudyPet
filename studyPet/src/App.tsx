@@ -5,6 +5,8 @@ import NavMenu from './shared/NavMenu'
 import LeaderboardPage from './leaderboard/LeaderboardPage';
 import Pet from './pet/Pet';
 import PetCreate from './pet/PetCreate';
+import PetDetails from './pet/PetDetails';
+import PetEdit from './pet/PetEdit';
 import PetDelete from './pet/PetDelete';
 
 
@@ -30,6 +32,8 @@ function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="pet" element={<Pet />} />
               <Route path="pet/create" element={<PetCreate />} />
+              <Route path="pet/details" element={<PetDetails />} />
+              <Route path="pet/edit" element={<PetEdit />} />
               <Route path="pet/delete" element={<PetDelete />} />
               <Route path="/leaderboard"
               element={

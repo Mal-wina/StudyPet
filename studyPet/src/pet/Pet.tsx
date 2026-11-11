@@ -2,7 +2,7 @@
 import { Navigate } from "react-router-dom";
 
 function Pet(){
-    const pet = null;
+    const pet = 2;
 
     if(pet){
         return(

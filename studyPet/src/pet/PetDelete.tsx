@@ -7,9 +7,9 @@ return(
 
     <div className="pet-card">
         <h1>Delete Pet</h1>
-        <img src="/images/@(Model.PetType).png" className="pet-picture" alt="Owl" />
+        <img src="/images/Wolf.png" className="pet-picture" alt="Wolf" />
 
-        <h2>@Model.Name</h2>
+        <h2>Terry</h2>
 
         <p>Are you sure you want to delete your pet?</p>
 
