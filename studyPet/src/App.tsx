@@ -2,7 +2,6 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import HomePage from './home/HomePage'
 import './App.css'
-import Layout from './shared/Layout'
 
 
 const queryClient = new QueryClient()
@@ -13,9 +12,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <Router>
         <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<HomePage />} />
-          </Route>
+          <Route path="/" element={<HomePage />} />
         </Routes>
       </Router>
     </QueryClientProvider>
