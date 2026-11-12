@@ -8,6 +8,7 @@ import PetCreate from './pet/PetCreate';
 import PetDetails from './pet/PetDetails';
 import PetEdit from './pet/PetEdit';
 import PetDelete from './pet/PetDelete';
+import ProfileIndex from './profile/ProfileIndex';
 
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
           <main className="page-content">
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/profile" element={<ProfileIndex />} />
               <Route path="pet" element={<Pet />} />
               <Route path="pet/create" element={<PetCreate />} />
               <Route path="pet/details" element={<PetDetails />} />
