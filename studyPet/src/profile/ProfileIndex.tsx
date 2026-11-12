@@ -7,8 +7,8 @@ function ProfileIndex(){
 
     <div className="profile-info">
         <div className="profile-first-row">
-            <img src="~/images/@Model.ProfilePicture" className="player-picture" alt="Profile picture" />
-            <h2>@Model.Nickname</h2>
+            <img src="/images/profile-picture-1.webp" className="player-picture" alt="Profile picture" />
+            <h2>Test user</h2>
         </div>
         
         <div className="profile-second-row">
@@ -52,7 +52,7 @@ function ProfileIndex(){
                 <h3>Modules completed</h3>
                 <div className="profile-content">
                     <img src="/images/progress-books.webp" className="profile-modules-picture" alt="Books" />
-                    <p className="modules-completed">@completedModules/@totalModules</p>
+                    <p className="modules-completed">5/9 Modules Completed</p>
 
                     <div className="profile-progress">
                         <div className="profile-progress-bar" style={{width: 50}}></div>
