@@ -1,0 +1,196 @@
+
+.module-details {
+    width: 92%;
+    max-width: 1250px;
+    margin: 25px auto;
+    font-family: "Cinzel", serif;
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 7px;
+}
+
+/* module top  */
+.module-header {
+    padding: 25px;
+    border-bottom: 1px solid #6A4779;
+}
+
+.module-number {
+    color: #A99ABB;
+    margin: 0 0 5px 0;
+    font-size: 20px;
+}
+
+.module-header h1 {
+    color: #F1D79C;
+    font-size: 34px;
+    margin: 0 0 22px 0;
+}
+
+/* module admin buttons */
+
+.admin-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.admin-options form {
+    margin: 0;
+}
+
+.delete-button {
+    background-color: #6A2E3B;
+    color: #F3E8D0;
+    border: 1px solid #9B4054;
+}
+
+/* task section */ 
+
+.task-section {
+    padding: 25px;
+}
+
+.task-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* task layout */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.task-title h2 {
+    color: #F1D79C;
+    margin: 0;
+    font-size: 28px;
+}
+
+/* task card */
+
+.task-card {
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 7px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+}
+
+.task-card h3 {
+    color: #F1D79C;
+    font-size: 20px;
+    margin: 0 0 10px 0;
+}
+
+.task-card-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    flex-wrap: wrap;
+}
+
+.task-card-buttons form {
+    margin: 0;
+}
+
+.task-card-buttons ::deep .task-button {
+    display: inline-block;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer; 
+    background-color: #2A2045;
+    border: 1px solid #6A4779;
+    color: #F3E8D0;
+    white-space: nowrap;
+}
+
+.task-card-buttons ::deep .task-delete-button {
+    background-color: #6A2E3B;
+    border-color: #9B4054;
+    color: #F3E8D0;
+}
+
+.task-question {
+    color: #F3E8D0;
+    margin:  0 0 15px 0;
+    line-height: 1.5;
+}
+
+.task-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+
+.task-option {
+    background-color: #1D1B38;
+    border: 1px solid #4A355E;
+    border-radius: 5px;
+    padding: 9px 12px;
+    color: #D9C8A4;
+    cursor: pointer;
+}
+
+.task-option input {
+    margin-right: 8px;
+}
+
+.submit-quiz {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+}
+/* responsive */ 
+
+@media (max-width: 1000px) {
+    .task-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 700px) {
+    .task-list {
+        grid-template-columns: 1fr;
+    }
+
+    .module-header,
+    .task-section {
+        padding: 18px;
+    }
+
+    .module-header h1 {
+        font-size: 25px;
+    }
+
+    .admin-options {
+        flex-wrap: wrap;
+    }
+
+    .task-title {
+        align-items: center;
+        gap: 12px;
+    }
+
+    .task-list {
+        grid-template-columns: 1fr;
+    }
+
+    .task-card-buttons {
+        flex-wrap: wrap;
+    }
+}
