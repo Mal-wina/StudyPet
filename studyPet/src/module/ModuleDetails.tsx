@@ -6,8 +6,8 @@ return(
 <section className="module-details">
 
     <div className="module-header">
-        <p className="module-number"> Module @Model.Id</p>
-        <h1> @Model.Name</h1>
+        <p className="module-number"> Module 0</p>
+        <h1> Test module</h1>
 
     {/*@if (User.IsInRole("Admin"))
     {
