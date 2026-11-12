@@ -1,0 +1,146 @@
+
+
+.achievements-page {
+    font-family: "Cinzel", serif;
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 24px;
+}
+
+.achievements-top h1 {
+    color: #F1D79C;
+    margin: 0 0 18px 0;
+    font-size: 38px;
+}
+
+.achievement-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.achievement-search {
+    width: 100%;
+    max-width: 420px;
+    padding: 11px 14px;
+    background-color: #1D1B38;
+    color: #F3E8D0;
+    border: 1px solid #6A4779;
+    border-radius: 7px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.achievement-search::placeholder {
+    color: #A98EAF;
+}
+
+.achievement-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-button {
+    background-color: #1D1B38;
+    color: #F3E8D0;
+    border: 1px solid #6A4779;
+    border-radius: 20px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.filter-button:hover {
+    border-color: #E0A93B;
+    color: #F1D79C;
+}
+
+.achievements-summary {
+    margin-bottom: 18px;
+}
+
+.achievements-summary p {
+    color: #F1D79C;
+    margin: 0;
+    font-size: 16px;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.achievements-card {
+    background-color: #1D1B38;
+    border: 1px solid #4A355E;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+}
+
+.achievement-image {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+.achievements-card h2 {
+    color: #F1D79C;
+    font-size: 17px;
+    margin: 8px 0 5px 0;
+}
+
+.achievements-card p {
+    color: #D9C8A4;
+    font-size: 12px;
+    margin: 0 0 12px 0;
+}
+
+.achievement-status {
+    margin-top: auto;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #E0A93B;
+    border-radius: 5px;
+    color: #F1D79C;
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+/* responsive */
+
+@media (max-width: 1200px) {
+    .achievement-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .achievement-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-search {
+        max-width: 100%;
+    }
+
+    .achievements-top {
+        font-size: 30px;
+    }
+}

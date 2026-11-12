@@ -9,6 +9,7 @@ import PetDetails from './pet/PetDetails';
 import PetEdit from './pet/PetEdit';
 import PetDelete from './pet/PetDelete';
 import ProfileIndex from './profile/ProfileIndex';
+import AchievementsIndex from './achievements/AchievementsIndex';
 
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
               <Route path="pet/details" element={<PetDetails />} />
               <Route path="pet/edit" element={<PetEdit />} />
               <Route path="pet/delete" element={<PetDelete />} />
+              <Route path="achievements" element={<AchievementsIndex />} />
               <Route path="/leaderboard"
               element={
                 <LeaderboardPage
