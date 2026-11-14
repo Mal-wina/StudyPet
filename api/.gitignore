@@ -1,21 +1,11 @@
 bin/
+
 obj/
-
-.vs/
-.vscode/
-
-*.user
-*.suo
-
-node_modules/
-dist/
-
 *.db
 *.db-shm
+
 *.db-wal
 
-StudyPetDatabase.db-shm
-
-
 Logs/
-
+.vs/
+*.user
