@@ -1,0 +1,109 @@
+using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using BasicStudyPet.Models;
+using BasicStudyPet.ViewModels;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authorization;
+using BasicStudyPet.Services;
+using BasicStudyPet.DAL.Repositories;
+using System.Security.Claims;
+
+namespace BasicStudyPet.Controllers;
+
+[Authorize]
+public class HomeController : Controller
+{
+
+    private readonly ILogger<HomeController> _logger;
+    private readonly IUserRepository _userRepository;
+    private readonly ILeaderboardRepository _leaderboardRepository;
+    private readonly IModuleRepository _moduleRepository;
+    private readonly UserManager<User> _userManager;
+    private readonly QuestService _questService;
+    private readonly IAchievementRepository _achievementRepository;
+
+    public HomeController(IUserRepository userRepository, ILeaderboardRepository leaderboardRepository, IModuleRepository moduleRepository, ILogger<HomeController> logger, UserManager<User> userManager, QuestService questService, IAchievementRepository achievementRepository)
+    {
+        _userRepository = userRepository;
+        _leaderboardRepository = leaderboardRepository;
+        _moduleRepository = moduleRepository;
+        _userManager = userManager;
+        _logger = logger;
+        _questService = questService;
+        _achievementRepository = achievementRepository;
+
+    }
+
+    public async Task<IActionResult> Index()
+    {
+
+        var userId = _userManager.GetUserId(User)!;
+
+        var currentUser = await _userRepository.GetUserWithPetByIdAsync(userId);
+
+        if (currentUser == null)
+        {
+            _logger.LogError("[HomeController] User not found with userId {UserId}", userId);
+            return NotFound();
+        }
+
+        var userQuests = await _questService.GetTodaysUserQuests(userId);
+
+        var allAchievements = await _achievementRepository.GetAllAsync() ?? new List<Achievement>();
+        var unlockedIds = await _achievementRepository.GetUnlockedAchievementIdsAsync(userId) ?? new List<int>();
+
+        var unlockedAchievements = allAchievements
+            .Where(a => unlockedIds.Contains(a.Id))
+            .Take(2)
+            .ToList();
+
+        var completedModules = await _moduleRepository.CountCompletedModulesAsync(userId);
+        if (completedModules == null)
+        {
+            _logger.LogWarning("[HomeController] Could not count completed modules for user with userId {UserId}", userId);
+        }
+        var model = new DashboardViewModel
+        {
+            CurrentUser = currentUser,
+
+            CurrentPet = currentUser.Pet,
+
+            TopPets = await _leaderboardRepository.GetStudentPetsPageAsync(1, 4) ?? new List<Pet>(),
+            Modules = await _moduleRepository.GetAllAsync() ?? [],
+            CompletedModules = completedModules ?? 0,
+            TotalModules = await _moduleRepository.CountAsync() ?? 0,
+            UserQuests = userQuests,
+            UnlockedAchievements = unlockedAchievements
+
+        };
+
+        return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ClaimQuest(int userQuestId)
+    {
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!await _questService.ClaimQuest(userId!, userQuestId))
+        {
+            _logger.LogWarning("[HomeController] Claiming quest with userQuestId {UserQuestId} failed for user with userId {UserId}", userQuestId, userId);
+        }
+        else
+        {
+            _logger.LogInformation("[HomeController] User with userId {UserId} claimed quest with userQuestId {UserQuestId}", userId, userQuestId);
+        }
+        return RedirectToAction(nameof(Index));
+    }
+
+    public IActionResult Privacy()
+    {
+        return View();
+    }
+
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+    }
+}
