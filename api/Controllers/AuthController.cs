@@ -86,8 +86,8 @@ public class AuthController : ControllerBase
         var jwtKey = _configuration["Jwt:Key"]; // The secret key used for the signature
         if (string.IsNullOrEmpty(jwtKey)) // Ensure the key is not null or empty
         {
-            _logger.LogError("[AuthController] JWT key is missing from configuration."); // Reading the key from the configuration
-            throw new InvalidOperationException("JWT key is missing from configuration."); // Using HMAC SHA256 algorithm for signing the token
+            _logger.LogError("[AuthController] JWT key is missing from configuration."); 
+            throw new InvalidOperationException("JWT key is missing from configuration."); 
         }
         var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
         var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
@@ -110,7 +110,7 @@ public class AuthController : ControllerBase
             expires: DateTime.UtcNow.AddMinutes(120), // Token expiration time set to 120 minutes
             signingCredentials: credentials); // Signing the token with the specified credentials
 
-         _logger.LogInformation("[AuthAPIController] JWT token created for {Email}", user.Id);
+         _logger.LogInformation("[AuthAPIController] JWT token created for {Email}", user.Email);
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 }
