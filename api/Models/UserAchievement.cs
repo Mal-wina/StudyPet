@@ -1,4 +1,4 @@
-namespace BasicStudyPet.Models;
+namespace StudyPet.Models;
 
 public class UserAchievement
 {

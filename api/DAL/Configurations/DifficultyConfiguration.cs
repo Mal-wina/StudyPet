@@ -1,7 +1,7 @@
-using BasicStudyPet.Models;
+using StudyPet.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using BasicStudyPet.Enums;
+using StudyPet.Enums;
 
 public class DifficultyConfiguration : IEntityTypeConfiguration<Difficulty>
 {

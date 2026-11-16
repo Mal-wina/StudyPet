@@ -1,6 +1,6 @@
-using BasicStudyPet.Enums;
+using StudyPet.Enums;
 
-namespace BasicStudyPet.Models
+namespace StudyPet.Models
 {
     public class Pet
     {

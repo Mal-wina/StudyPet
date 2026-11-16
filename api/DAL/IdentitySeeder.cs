@@ -1,4 +1,4 @@
-using BasicStudyPet.Models;
+using StudyPet.Models;
 using Microsoft.AspNetCore.Identity;
 
 namespace BasicStudyPet.DAL;

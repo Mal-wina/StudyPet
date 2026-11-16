@@ -1,4 +1,4 @@
-namespace BasicStudyPet.Enums;
+namespace StudyPet.Enums;
 
 public enum QuestType
 {

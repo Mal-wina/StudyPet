@@ -123,20 +123,20 @@ public class PetController : ControllerBase
         if (created)
         {
             _logger.LogInformation(
-                "[PetController] Pet created with id {PetId}", newPet.Id
+                "[PetController] Pet created with id {PetId}", pet.Id
             );
             
             var createdPetDto = new PetDto
             {
-                Id = newPet.Id,
-                Name = newPet.Name,
-                PetType = newPet.PetType,
-                WeightGrams = newPet.WeightGrams
+                Id = pet.Id,
+                Name = pet.Name,
+                PetType = pet.PetType,
+                WeightGrams = pet.WeightGrams
             };
 
             return CreatedAtAction(
             nameof(GetPet), 
-            new { id = newPet.Id },
+            new { id = pet.Id },
             createdPetDto
             );
     }

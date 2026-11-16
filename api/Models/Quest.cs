@@ -1,6 +1,6 @@
-namespace BasicStudyPet.Models;
+namespace StudyPet.Models;
 
-using BasicStudyPet.Enums;
+using StudyPet.Enums;
 
 public class Quest
 {

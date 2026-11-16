@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Identity;
-namespace BasicStudyPet.Models
+namespace StudyPet.Models
 
 {
     public class User : IdentityUser
