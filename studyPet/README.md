@@ -72,4 +72,58 @@ export default defineConfig([
   },
 ])
 
+## Running the backend (API)
+
+```bash
+cd api
+dotnet run
+```
+
+- The API starts at **http://localhost:5066**.
+- The database (`StudyPetDatabase.db`) is created, migrated and seeded automatically on first run. No setup needed.
+- Check that it works: open http://localhost:5066/health. You should see `healthy`.
+- API description (development only): http://localhost:5066/openapi/v1.json
+
+If your local database gets into a bad state, stop the API, delete `api/StudyPetDatabase.db*`, and run it again.
+
+### Changing the database model
+
+If you change a model in `api/Models`, create a migration and commit it:
+
+```bash
+cd api
+dotnet tool restore
+dotnet ef migrations add NameOfYourChange
+```
+
+The migration is applied automatically the next time the API starts.
+
+## Running the frontend
+
+```bash
+cd studyPet
+npm install
+npm run dev
+```
+
+- Vite prints the address when it starts, usually **http://localhost:5173**. Open that in your browser.
+- The frontend currently uses mock data, so you can run it without the API.
+
+Other useful commands (run from `studyPet/`):
+
+```bash
+npm run lint     # check code style
+npm run build    # type-check and build for production
+```
+
+## Running both
+
+Use two terminals: one for `cd api` then `dotnet run`, and one for `cd studyPet` then `npm run dev`.
+
+## Before opening a pull request
+
+- Frontend: `npm run lint` and `npm run build` should pass.
+- Backend: `dotnet build` in `api/` should pass.
+- Do not commit `bin/`, `obj/`, `*.db` or `Logs/` (they are in `.gitignore`).
+
 ```
