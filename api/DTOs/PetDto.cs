@@ -15,7 +15,7 @@ public class PetDto
          public string Name { get; set; } = string.Empty;
 
          [Required]
-         public PetType petType { get; set; }
+         public PetType PetType { get; set; }
          
          public int WeightGrams { get; set; }
 

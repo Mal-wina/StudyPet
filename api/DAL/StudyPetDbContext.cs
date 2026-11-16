@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using StudyPet.Models;
 
-namespace BasicStudyPet.DAL;
+namespace StudyPet.DAL;
 
 public class StudyPetDbContext : IdentityDbContext<User>
 {

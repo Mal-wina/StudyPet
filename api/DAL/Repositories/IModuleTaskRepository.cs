@@ -1,7 +1,7 @@
 
-using BasicStudyPet.Models;
+using StudyPet.Models;
 
-namespace BasicStudyPet.DAL.Repositories;
+namespace StudyPet.DAL.Repositories;
 
 public interface IModuleTaskRepository
 {

@@ -1,8 +1,8 @@
-using BasicStudyPet.Models;
+using StudyPet.Models;
 using Microsoft.EntityFrameworkCore;
-using BasicStudyPet.Enums;
+using StudyPet.Enums;
 
-namespace BasicStudyPet.DAL.Repositories;
+namespace StudyPet.DAL.Repositories;
 
 public class PetRepository : IPetRepository
 {

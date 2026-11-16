@@ -1,9 +1,9 @@
 
 
-using BasicStudyPet.Models;
+using StudyPet.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace BasicStudyPet.DAL.Repositories;
+namespace StudyPet.DAL.Repositories;
 
 public class AchievementRepository : IAchievementRepository
 {

@@ -71,6 +71,7 @@ public class PetController : ControllerBase
         }
 
         var currentUser = _userManager.GetUserId(User);
+
         if (currentUser != pet.UserId)
         {
             _logger.LogWarning(
@@ -120,32 +121,32 @@ public class PetController : ControllerBase
 
         var created = await _petRepository.CreateAsync(pet);
 
-        if (created)
+        if(!created)
         {
-            _logger.LogInformation(
-                "[PetController] Pet created with id {PetId}", pet.Id
+            _logger.LogWarning(
+                "[PetController] Failed to create pet for user {UserId}", userId
             );
+
+            return StatusCode(500, "Internal server error");
+        }
+
+        _logger.LogInformation(
+            "[PetController] Pet created with id {PetId}", pet.Id
+        );
             
-            var createdPetDto = new PetDto
-            {
-                Id = pet.Id,
-                Name = pet.Name,
-                PetType = pet.PetType,
-                WeightGrams = pet.WeightGrams
-            };
+        var createdPetDto = new PetDto
+        {
+            Id = pet.Id,
+            Name = pet.Name,
+            PetType = pet.PetType,
+            WeightGrams = pet.WeightGrams
+        };
 
             return CreatedAtAction(
             nameof(GetPet), 
             new { id = pet.Id },
             createdPetDto
             );
-    }
-
-    _logger.LogWarning(
-        "[PetController] Failed to create pet for user {UserId}", userId
-    );
-
-    return StatusCode(500, "Internal server error");
     }
 
     [HttpPut("update/{id}")]
@@ -162,7 +163,7 @@ public class PetController : ControllerBase
         if(existingPet == null)
         {
             _logger.LogInformation(
-                "[PetController] Pet not fround with id {PetId}", id
+                "[PetController] Pet not found with id {PetId}", id
             );
 
             return NotFound("Pet not found.");
@@ -170,7 +171,7 @@ public class PetController : ControllerBase
 
         var currentUser = _userManager.GetUserId(User);
 
-        if (currentUser != pet.UserId)
+        if (currentUser != existingPet.UserId)
         {
             _logger.LogWarning("[PetController] User with userId {UserId} was forbidden from accessing pet with petId {PetId}", currentUser, id);
             return Forbid();
@@ -180,29 +181,30 @@ public class PetController : ControllerBase
 
         var updated = await _petRepository.UpdateAsync(existingPet);
 
-        if(updated)
+        if(!updated)
         {
-            var updatePetDto = new PetDto
-            {
-                Id = existingPet.Id,
-                Name = existingPet.Name,
-                PetType = existingPet.PetType,
-                WeightGrams = existingPet.WeightGrams
-            };
-
-            _logger.LogInformation(
-                "[PetController] Pet {PetId} has been updated by user {UserId}", id, currentUser
+            _logger.LogWarning(
+                "[PetController] Pet update failed for pet {PetId}", id
             );
 
-            return Ok(updatedPetDto);
+            return StatusCode(500, "Internal server error.");
         }
 
-        _logger.LogWarning(
-            "[PetController] Pet updated failed for pet {PetId}", id
+        var updatedPetDto = new PetDto
+        {
+            Id = existingPet.Id,
+            Name = existingPet.Name,
+            PetType = existingPet.PetType,
+            WeightGrams = existingPet.WeightGrams
+        };
+
+        _logger.LogInformation(
+            "[PetController] Pet {PetId} has been updated by user {UserId}", id, currentUser
         );
 
-        return StatusCode(500, "Internal server error.");
+        return Ok(updatedPetDto);
     }
+
 
     [HttpDelete("delete/{id}")]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -218,7 +220,7 @@ public class PetController : ControllerBase
         var currentUser = _userManager.GetUserId(User);
         if (pet.UserId != currentUser)
         {
-            _logger.LogWarning("[PetController] User with userId {UserId} was forbidden from accessing pet with petId {PetId}", currentUser, id);
+            _logger.LogWarning("[PetController] User with userId {UserId} was forbidden from deleting pet with petId {PetId}", currentUser, id);
             return Forbid();
         }
 
@@ -244,6 +246,7 @@ public class PetController : ControllerBase
     public async Task<IActionResult> FeedPet(int petId)
     {
         var userId = _userManager.GetUserId(User)!;
+
         var pet = await _petRepository.GetPetByIdAsync(petId);
 
         if (pet == null)
@@ -254,7 +257,7 @@ public class PetController : ControllerBase
 
         if (pet.UserId != userId)
         {
-            _logger.LogWarning("[PetController] User with userId {UserId} was forbidden from accessing pet with petId {PetId}", userId, petId);
+            _logger.LogWarning("[PetController] User with userId {UserId} was forbidden from feeding pet with petId {PetId}", userId, petId);
             return Forbid();
         }
 
@@ -275,7 +278,7 @@ public class PetController : ControllerBase
 
             case FeedPetResult.Failed:
                 _logger.LogError("[PetController] Feeding pet with {PetId} failed for user with userId {UserId}", petId, userId);
-                return BadRequest(new
+                return StatusCode(500, new
                 {
                     message = "Something went wrong. Please try again."
                 });
@@ -287,9 +290,9 @@ public class PetController : ControllerBase
                 {
                     message = "Pet fed successfully."
                 });
+
             default:
                 return BadRequest();
         } 
     }
-
 }
