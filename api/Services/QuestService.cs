@@ -1,12 +1,12 @@
-using BasicStudyPet.DAL;
-using BasicStudyPet.Enums;
-using BasicStudyPet.Models;
+using StudyPet.DAL;
+using StudyPet.Enums;
+using StudyPet.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration.UserSecrets;
 
 
-namespace BasicStudyPet.Services;
+namespace StudyPet.Services;
 
 public class QuestService
 {
