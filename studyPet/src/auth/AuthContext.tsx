@@ -48,10 +48,18 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }, [token]);
 
     const login = async (credentials: LoginDto) => {
-        
+        const { token } = await authService.login(credentials);
+        localStorage.setItem('token', token);
+        const decodedUser: User = jwtDecode(token);
+        console.log(token); //use only for debugging
+        setUser(decodedUser);
+        setToken(token);
     };
 
     const logout = () => { //Clear data
+        localStorage.removeItem('token');
+        setUser(null);
+        setToken(null);
     };
 
     return (
