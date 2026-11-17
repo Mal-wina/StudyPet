@@ -24,10 +24,31 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useEffect(() => { // Check token validity on change
+        if (!token) {
+            setIsLoading(false);
+            return;
+        }
+        try {
+            const decodedUser: User = jwtDecode(token);
+            if (decodedUser.exp * 1000 > Date.now()) { //check if expired
+            setUser(decodedUser);
+            } else { // Token is expired, clear
+            console.warn("Token expired");
+            localStorage.removeItem('token');
+            setUser(null);
+            setToken(null);
+            }
+        } catch (error) {
+            localStorage.removeItem('token');
+            setUser(null);
+            setToken(null);
+        } finally{
+            setIsLoading(false);
+        }
     }, [token]);
 
     const login = async (credentials: LoginDto) => {
-
+        
     };
 
     const logout = () => { //Clear data
