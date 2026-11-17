@@ -1,4 +1,4 @@
-import { LoginDto, RegisterDto } from '../types/auth';
+import type { LoginDto, RegisterDto } from '../types/auth';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
