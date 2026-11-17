@@ -1,4 +1,5 @@
 import './HomePage.css'
+import { useAuth } from '../auth/AuthContext';
 
 function HomePage(){
     const modules = [1,2,3,4,5,6,7,8,9]
@@ -7,6 +8,8 @@ function HomePage(){
         {rank: 3, petName: "Bob", weight: 449},
         {rank: 4, petName: "Otto", weight: 430},
         {rank: 5, petName: "Mel", weight: 400}]
+    //const {user, token, login, logout, isLoading } = useAuth(); //will need these later
+
 return(
     <section className="dashboard">
         <section className="module-journey">
