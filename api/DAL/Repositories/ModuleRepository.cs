@@ -61,6 +61,7 @@ public class ModuleRepository : IModuleRepository
             return await _db.Modules
             .Include(m => m.AllTasks)
             .ThenInclude(t => t.Options)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(m => m.Id == id);
         }
         catch (Exception e)
