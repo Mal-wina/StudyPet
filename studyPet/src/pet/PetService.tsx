@@ -1,21 +1,58 @@
-import type { Pet } from "../types/pet";
+import type { CreatePet, Pet, UpdatePet } from "../types/pet";
+import { API_URL, getAuthHeaders, handleResponse } from "../shared/apiHelpers";
 
-const API_URL = import.meta.env.VITE_API_URL;
-
-const headers = {
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${token}`
-};
-
-async function handleResponse<T>(response: Response): Promise<T> {
-    if (!response.ok) {
-        throw new Error(`Request failed (status ${response.status})`);
-    }
-    return response.json();
-}
 
 export async function getCurrentPet(): Promise<Pet> {
-    const response = await fetch(`${API_URL}/api/pet/current`);
+    const response = await fetch(`${API_URL}/api/pet/current`,{
+        method: 'GET', //Get by default, putting it here to get used to the syntax
+        headers: getAuthHeaders(),
+    });
     return handleResponse<Pet>(response);
 }
 
+export async function getPetById(id: number): Promise<Pet> {
+    const response = await fetch(`${API_URL}/api/pet/${id}`, {
+        method: 'GET',
+        headers: getAuthHeaders(),
+    });
+    return handleResponse<Pet>(response);
+}
+
+export async function createPet(pet: CreatePet): Promise<Pet> {
+    const response = await fetch(`${API_URL}/api/pet/create`, {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(pet),
+    });
+    return handleResponse<Pet>(response);
+}
+
+export async function updatePet(id: number, pet: UpdatePet): Promise<Pet> {
+    const response = await fetch(`${API_URL}/api/pet/update/${id}`, {
+        method: 'PUT',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(pet),
+    });
+    return handleResponse<Pet>(response);
+}
+
+export async function deletePet(id: number): Promise<void> {
+    const response = await fetch(`${API_URL}/api/pet/delete/${id}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders(),
+    });
+    if (!response.ok){
+        throw new Error(`Failed to delete pet (status ${response.status})`)
+    }
+}
+
+export async function feedPet(id: number): Promise<void> {
+    const response = await fetch(`${API_URL}/api/pet/feed/${id}`, {
+        method: 'POST',
+        headers: getAuthHeaders(),
+    });
+    if (!response.ok){
+        const errorData = await response.json().catch(() => null); //Most likely out of coins
+        throw new Error(errorData?.message ?? `Failed to feed pet (status ${response.status})`); //"Not enough coins or other error"
+    }
+}
