@@ -18,11 +18,14 @@ public class ModuleRepository : IModuleRepository
     {
         try
         {
-            return await _db.Modules.OrderBy(m => m.Id).ToListAsync();
+            return await _db.Modules
+                .Where(m => m.DeletedAt == null)
+                .OrderBy(m => m.Id)
+                .ToListAsync();
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleRepository] Failed when getting all modules with GetAllAsync(), error message: {e}", e.Message);
+            _logger.LogError(e, "[ModuleRepository] Failed when getting all modules with GetAllAsync()");
             return null;
         }
     }
@@ -35,7 +38,7 @@ public class ModuleRepository : IModuleRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleRepository] Failed when getting all difficulties with GetAllDifficultiesAsync(), error message: {e}", e.Message);
+            _logger.LogError(e, "[ModuleRepository] Failed when getting all difficulties with GetAllDifficultiesAsync()");
             return null;
         }
 
@@ -49,7 +52,7 @@ public class ModuleRepository : IModuleRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleRepository] Module FindAsync(id) failed when GetModuleById for ModuleId {ModuleId:0000}, error message: {e}", id, e.Message);
+            _logger.LogError(e, "[ModuleRepository] Module FindAsync(id) failed when GetModuleById for ModuleId {ModuleId}", id);
             return null;
         }
     }
@@ -61,11 +64,12 @@ public class ModuleRepository : IModuleRepository
             return await _db.Modules
             .Include(m => m.AllTasks)
             .ThenInclude(t => t.Options)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(m => m.Id == id);
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleRepository] something went wrong when fetching module with tasks for ModuleId {ModuleId:0000}, error message: {e}", id, e.Message);
+            _logger.LogError(e, "[ModuleRepository] something went wrong when fetching module with tasks for ModuleId {ModuleId}", id);
             return null;
         }
     }
@@ -78,7 +82,7 @@ public class ModuleRepository : IModuleRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleRepository] Module CountAsync() failed, error message: {e}", e.Message);
+            _logger.LogError(e, "[ModuleRepository] Module CountAsync() failed");
             return null;
         }
     }
@@ -90,7 +94,7 @@ public class ModuleRepository : IModuleRepository
             var module = await _db.Modules.FindAsync(id);
             if (module == null)
             {
-                _logger.LogError("[ModuleRepository] module not found for the ModuleId {ModuleId:0000}", id);
+                _logger.LogError("[ModuleRepository] module not found for the ModuleId {ModuleId}", id);
                 return false;
             }
 
@@ -100,7 +104,7 @@ public class ModuleRepository : IModuleRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleRepository] module deletion failed for the ModuleId {ModuleId:0000}, error message: {e}", id, e.Message);
+            _logger.LogError(e, "[ModuleRepository] module deletion failed for the ModuleId {ModuleId}", id);
             return false;
         }
     }
@@ -115,7 +119,7 @@ public class ModuleRepository : IModuleRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleRepository] Module creation failed for Module {@module}, error message: {e}", module, e.Message);
+            _logger.LogError(e, "[ModuleRepository] Module creation failed for Module {@module}", module);
             return false;
         }
     }
@@ -130,8 +134,27 @@ public class ModuleRepository : IModuleRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleRepository] Module Update failed when updating Module with ModuleId {ModuleId:0000}, error message: {e}", module.Id, e.Message);
+            _logger.LogError(e, "[ModuleRepository] Module Update failed when updating Module with ModuleId {ModuleId}", module.Id);
             return false;
+        }
+    }
+
+    public async Task<int?> CountCompletedModulesAsync(string userId)
+    {
+        try
+        {
+            return await _db.Modules.CountAsync(m =>
+                m.AllTasks.Any() &&
+                m.AllTasks.All(t =>
+                    _db.TaskAttemptLog.Any(a =>
+                        a.UserId == userId &&
+                        a.IsCorrect &&
+                        a.ModuleTaskId == t.Id)));
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "[ModuleRepository] Failed to count completed modules for user with UserId {UserId}", userId);
+            return null;
         }
     }
 }

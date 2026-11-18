@@ -31,7 +31,7 @@ public class TaskAttemptLogRepository : ITaskAttemptLogRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[TaskAttemptLogRepository] Failed when checking if tasks is already solved for taskId {taskId:0000}, error message: {e}", taskId, e.Message);
+            _logger.LogError(e, "[TaskAttemptLogRepository] Failed when checking if task is already solved for taskId {TaskId} and userId {UserId}", taskId, userId);
             return false;
         }
 
@@ -48,7 +48,7 @@ public class TaskAttemptLogRepository : ITaskAttemptLogRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[TaskAttemptLogRepository] TaskAttemptLog creation failed for TaskAttempt {@taskAttemptLog}, error message: {e}", taskAttemptLog, e.Message);
+            _logger.LogError(e, "[TaskAttemptLogRepository] TaskAttemptLog creation failed for TaskAttempt {@TaskAttemptLog}", taskAttemptLog);
             return false;
         }
 
@@ -70,7 +70,7 @@ public class TaskAttemptLogRepository : ITaskAttemptLogRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[TaskAttemptLogRepository] Failed when checking if tasks is already attempted for taskId {taskId:0000}, error message: {e}", taskId, e.Message);
+            _logger.LogError(e, "[TaskAttemptLogRepository] Failed when checking if task is already attempted for taskId {TaskId} and userId {UserId}", taskId, userId);
             return false;
         }
     }
@@ -91,7 +91,7 @@ public class TaskAttemptLogRepository : ITaskAttemptLogRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[TaskAttemptLogRepository] Failed when fetching all tasks solved at least once by current user, error message: {e}", e.Message);
+            _logger.LogError(e, "[TaskAttemptLogRepository] Failed when fetching all tasks solved at least once by current user with userId {UserId}", userId);
             return null;
         }
     }

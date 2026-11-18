@@ -14,7 +14,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.ReferenceHandler =  // Prevents circular reference exceptions
-        System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles);   
+        System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles);
 
 builder.Services.AddOpenApi();  // 2. Native .NET OpenAPI Support
 
@@ -35,6 +35,8 @@ builder.Services.AddScoped<ILeaderboardRepository, LeaderboardRepository>();
 builder.Services.AddScoped<IModuleTaskRepository, ModuleTaskRepository>();
 builder.Services.AddScoped<ITaskAttemptLogRepository, TaskAttemptLogRepository>();
 builder.Services.AddScoped<IAchievementRepository, AchievementRepository>();
+builder.Services.AddScoped<IQuestRepository, QuestRepository>();
+
 
 builder.Services.AddAuthorization();
 builder.Services.AddAuthentication(options =>
