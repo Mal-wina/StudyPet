@@ -23,7 +23,7 @@ public class PetRepository : IPetRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[PetRepository] Pet FindAsync(id) failed when GetPetById for PetId {PetId:0000}, error message: {e}", id, e.Message);
+            _logger.LogError(e, "[PetRepository] Pet FindAsync(id) failed when GetPetById for PetId {PetId}", id);
             return null;
         }
 
@@ -37,7 +37,7 @@ public class PetRepository : IPetRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[PetRepository] Pet ToListAsync() failed when GetAllAsync, error message: {e}", e.Message);
+            _logger.LogError(e, "[PetRepository] Pet ToListAsync() failed when GetAllAsync");
             return null;
         }
     }
@@ -50,14 +50,14 @@ public class PetRepository : IPetRepository
             var pet = await _db.Pets.FirstOrDefaultAsync(p => p.UserId == userId);
             if (pet == null)
             {
-                _logger.LogError("[PetRepository] found no pet for user with UserId {UserId}", userId);
+                _logger.LogInformation("[PetRepository] found no pet for user with UserId {UserId}", userId);
                 return null;
             }
             return pet;
         }
         catch (Exception e)
         {
-            _logger.LogError("[PetRepository] something went wrong when fetching pet belonging to UserId {userId}. Failed with error message {e}", userId, e);
+            _logger.LogError(e, "[PetRepository] something went wrong when fetching pet belonging to UserId {UserId}", userId);
             return null;
         }
 
@@ -70,7 +70,7 @@ public class PetRepository : IPetRepository
             var pet = await _db.Pets.FindAsync(id);
             if (pet == null)
             {
-                _logger.LogError("[PetRepository] pet not found for the PetId {PetId:0000}", id);
+                _logger.LogError("[PetRepository] pet not found for the PetId {PetId}", id);
                 return false;
             }
 
@@ -81,7 +81,7 @@ public class PetRepository : IPetRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[PetRepository] pet deletion failed for the PetId {PetId:0000}, error message: {e}", id, e.Message);
+            _logger.LogError(e, "[PetRepository] pet deletion failed for the PetId {PetId}", id);
             return false;
         }
     }
@@ -96,7 +96,7 @@ public class PetRepository : IPetRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[PetRepository] Pet creation failed for Pet {@pet}, error message: {e}", pet, e.Message);
+            _logger.LogError(e, "[PetRepository] Pet creation failed for user with userId {UserId}", pet.UserId);
             return false;
         }
     }
@@ -111,7 +111,7 @@ public class PetRepository : IPetRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[PetRepository] Pet Update failed when updating Pet with PetId {PetId:0000}, error message: {e}", pet.Id, e.Message);
+            _logger.LogError(e, "[PetRepository] Pet Update failed when updating Pet with PetId {PetId}", pet.Id);
             return false;
 
         }
@@ -143,7 +143,7 @@ public class PetRepository : IPetRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[PetRepository] FeedPetAsync failed for PetId {PetId:0000}, error message: {e}", petId, e.Message);
+            _logger.LogError(e, "[PetRepository] FeedPetAsync failed for PetId {PetId}", petId);
             return FeedPetResult.Failed;
         }
 

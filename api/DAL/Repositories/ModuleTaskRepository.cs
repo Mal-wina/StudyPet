@@ -25,7 +25,7 @@ public class ModuleTaskRepository : IModuleTaskRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleTaskRepository] ModuleTask FindAsync(id) failed when GetModuleTaskByIdAsync for ModuleTaskId {ModuleTaskId:0000}, error message: {e}", id, e.Message);
+            _logger.LogError(e, "[ModuleTaskRepository] ModuleTask FindAsync(id) failed when GetModuleTaskByIdAsync for ModuleTaskId {ModuleTaskId}", id);
             return null;
         }
     }
@@ -44,7 +44,7 @@ public class ModuleTaskRepository : IModuleTaskRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleTaskRepository] ModuleTask GetOptionWithTaskAsync failed for ModuleTaskId {ModuleTaskId:0000}, OptionId {OptionId:0000}, error message: {e}", taskId, optionId, e.Message);
+            _logger.LogError(e, "[ModuleTaskRepository] ModuleTask GetOptionWithTaskAsync failed for ModuleTaskId {ModuleTaskId}, OptionId {OptionId}", taskId, optionId);
             return null;
         }
     }
@@ -61,7 +61,7 @@ public class ModuleTaskRepository : IModuleTaskRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleTaskRepository] ModuleTask GetTaskWithOptionsAsync(id) failed for ModuleTaskId {ModuleTaskId:0000}, error message: {e}", id, e.Message);
+            _logger.LogError(e, "[ModuleTaskRepository] ModuleTask GetTaskWithOptionsAsync(id) failed for ModuleTaskId {ModuleTaskId}", id);
             return null;
         }
     }
@@ -78,7 +78,7 @@ public class ModuleTaskRepository : IModuleTaskRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleTaskRepository] ModuleTask GetAllModuleTaskIdsAsync(moduleId) failed for moduleId {ModuleId:0000}, error message: {e}", moduleId, e.Message);
+            _logger.LogError(e, "[ModuleTaskRepository] ModuleTask GetAllModuleTaskIdsAsync(moduleId) failed for moduleId {ModuleId}", moduleId);
             return new List<int>();
         }
 
@@ -91,7 +91,7 @@ public class ModuleTaskRepository : IModuleTaskRepository
             var moduleTask = await _db.ModuleTasks.FindAsync(id);
             if (moduleTask == null)
             {
-                _logger.LogError("[ModuleTaskRepository] moduleTask not found for the ModuleTaskId {ModuleTaskId:0000}", id);
+                _logger.LogError("[ModuleTaskRepository] moduleTask not found for the ModuleTaskId {ModuleTaskId}", id);
                 return false;
             }
 
@@ -101,7 +101,7 @@ public class ModuleTaskRepository : IModuleTaskRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleTaskRepository] moduleTask deletion failed for the moduleTaskId {moduleTaskId:0000}, error message: {e}", id, e.Message);
+            _logger.LogError(e, "[ModuleTaskRepository] moduleTask deletion failed for the moduleTaskId {ModuleTaskId}", id);
             return false;
         }
     }
@@ -116,7 +116,7 @@ public class ModuleTaskRepository : IModuleTaskRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleTaskRepository] ModuleTask creation failed for ModuleTask {@moduleTask}, error message: {e}", moduleTask, e.Message);
+            _logger.LogError(e, "[ModuleTaskRepository] ModuleTask creation failed for ModuleTask {@ModuleTask}", moduleTask);
             return false;
         }
 
@@ -132,7 +132,7 @@ public class ModuleTaskRepository : IModuleTaskRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[ModuleTaskRepository] Failed when updating ModuleTask with ModuleTaskId {@moduleTask}, error message: {e}", moduleTask, e.Message);
+            _logger.LogError(e, "[ModuleTaskRepository] Failed when updating ModuleTask with ModuleTaskId {ModuleTaskId}", moduleTask.Id);
             return false;
         }
 
