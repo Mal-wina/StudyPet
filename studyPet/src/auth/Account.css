@@ -1,0 +1,130 @@
+/* from BasicStudyPet account.css */
+
+.account-page {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    overflow-y: auto;
+    padding: 20px 8%;
+    font-family: "Cinzel", serif;
+    background-image: url('/images/login-background.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.account-card {
+    width: 100%;
+    max-width: 430px;
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.account-card label {
+    color: #F3E8D0;
+}
+
+.account-card h1 {
+    color: #F1D79C;
+    text-align: center;
+    margin-bottom: 10px;
+    font-family: "Press Start 2P", cursive;
+    text-shadow: 2px 2px 0 #5B3518;
+}
+
+.account-card p {
+    font-size: 16px;
+    margin: 0;
+}
+
+.account-card a {
+    text-decoration: none;
+    font-size: 16px;
+    margin: 0;
+}
+
+.account-card a:hover {
+    color: #6A4779;
+}
+
+.account-form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 17px;
+}
+
+.account-form-group label {
+    color: #F1D79C;
+    margin-bottom: 6px;
+}
+
+.account-form-group input[type="email"],
+.account-form-group input[type="text"],
+.account-form-group input[type="password"] {
+    padding: 6px 8px;
+    border-radius: 5px;
+    border: 1px solid #6A4779;
+    font-family: inherit;
+}
+
+.validation-message {
+    color: #E58A8A;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.back-to-login {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    color: #F3E8D0;
+}
+
+.back-to-login a {
+    color: #A982B8;
+    font-weight: 800;
+}
+
+.profile-picture-choice {
+    display: flex;
+    gap: 12px;
+}
+
+.profile-picture-choice label {
+    cursor: pointer;
+}
+
+.profile-picture-choice input {
+    display: none;
+}
+
+.profile-picture-choice img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
+
+.profile-picture-choice input:checked + img {
+    border-color: #E0A93B;
+}
+
+/* responsive design */
+
+@media (max-width: 1200px) {
+    .account-page {
+        justify-content: center;
+    }
+
+    .account-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+}
