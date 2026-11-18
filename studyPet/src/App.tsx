@@ -11,6 +11,8 @@ import PetDelete from './pet/PetDelete';
 import ProfileIndex from './profile/ProfileIndex';
 import AchievementsIndex from './achievements/AchievementsIndex';
 import ModuleDetails from './module/ModuleDetails';
+import Login from './auth/Login';
+import Register from './auth/Register';
 
 
 function App() {
@@ -38,6 +40,8 @@ function App() {
               <Route path="pet/create" element={<PetCreate />} />
               <Route path="pet/details" element={<PetDetails />} />
               <Route path="pet/edit" element={<PetEdit />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
               <Route path="pet/delete" element={<PetDelete />} />
               <Route path="achievements" element={<AchievementsIndex />} />
               <Route path="modules/:id" element={<ModuleDetails />} />
