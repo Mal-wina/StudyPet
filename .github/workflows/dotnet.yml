@@ -1,0 +1,40 @@
+name: .NET
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: api
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+    - name: Restore dependencies
+      run: dotnet restore
+    - name: Build
+      run: dotnet build --no-restore
+    - name: Start app and check health
+      run: |
+        dotnet run --no-build --urls http://localhost:5000 > app.log 2>&1 &
+        for i in $(seq 1 30); do
+          code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:5000/health || true)
+          if [ "$code" = "200" ]; then
+            echo "App is healthy"
+            exit 0
+          fi
+          sleep 2
+        done
+        echo "App did not become healthy. Log:"
+        cat app.log
+        exit 1
