@@ -1,5 +1,5 @@
 import './HomePage.css'
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/AuthContext'; //will need later
 
 function HomePage(){
     const modules = [1,2,3,4,5,6,7,8,9]
