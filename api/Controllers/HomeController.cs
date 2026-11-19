@@ -1,14 +1,14 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using BasicStudyPet.Models;
-using BasicStudyPet.ViewModels;
+using StudyPet.Models;
+using StudyPet.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
-using BasicStudyPet.Services;
-using BasicStudyPet.DAL.Repositories;
+using StudyPet.Services;
+using StudyPet.DAL.Repositories;
 using System.Security.Claims;
 
-namespace BasicStudyPet.Controllers;
+namespace StudyPet.Controllers;
 
 [Authorize]
 public class HomeController : Controller
@@ -34,7 +34,9 @@ public class HomeController : Controller
 
     }
 
-    public async Task<IActionResult> Index()
+    
+    [HttpGet]
+    public async Task<IActionResult> GetDashboard()
     {
 
         var userId = _userManager.GetUserId(User)!;
@@ -44,7 +46,7 @@ public class HomeController : Controller
         if (currentUser == null)
         {
             _logger.LogError("[HomeController] User not found with userId {UserId}", userId);
-            return NotFound();
+            return NotFound("User not found.");
         }
 
         var userQuests = await _questService.GetTodaysUserQuests(userId);
@@ -58,6 +60,7 @@ public class HomeController : Controller
             .ToList();
 
         var completedModules = await _moduleRepository.CountCompletedModulesAsync(userId);
+        
         if (completedModules == null)
         {
             _logger.LogWarning("[HomeController] Could not count completed modules for user with userId {UserId}", userId);
