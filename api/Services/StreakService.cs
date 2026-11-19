@@ -19,7 +19,7 @@ public class StreakService
             return;
         }
 
-        if(user.LastActiveDate == norwayToday.AddDays(-1))
+        if (user.LastActiveDate == norwayToday.AddDays(-1))
         {
             user.Streak++;
         }

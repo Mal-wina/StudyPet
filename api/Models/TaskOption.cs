@@ -1,4 +1,4 @@
-using StudyPet.Models;
+namespace BasicStudyPet.Models;
 
 public class TaskOption
 {

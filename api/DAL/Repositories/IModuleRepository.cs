@@ -15,5 +15,6 @@ public interface IModuleRepository
     Task<bool> DeleteAsync(int id);
     Task<bool> CreateAsync(Module module);
     Task<bool> UpdateAsync(Module module);
+    Task<int?> CountCompletedModulesAsync(string userId);
 
 }

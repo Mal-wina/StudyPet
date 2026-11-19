@@ -22,7 +22,7 @@ public class UserRepository : IUserRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[UserRepository] User FindAsync(id) failed when GetUserById for UserId {UserId}, error message: {e}", id, e.Message);
+            _logger.LogError(e, "[UserRepository] User FindAsync(id) failed when GetUserById for UserId {UserId}", id);
             return null;
         }
     }
@@ -37,7 +37,7 @@ public class UserRepository : IUserRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[UserRepository] something went wrong when fetching user with pet for UserId {UserId}, error message: {e}", id, e.Message);
+            _logger.LogError(e, "[UserRepository] something went wrong when fetching user with pet for UserId {UserId}", id);
             return null;
         }
     }
@@ -50,7 +50,7 @@ public class UserRepository : IUserRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[UserRepository] something went wrong when fetching user by email, error message: {e}", e.Message);
+            _logger.LogError(e, "[UserRepository] something went wrong when fetching user by email");
             return null;
         }
     }
@@ -65,7 +65,7 @@ public class UserRepository : IUserRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[UserRepository] User Update failed when updating User with UserId {UserId}, error message: {e}", user.Id, e.Message);
+            _logger.LogError(e, "[UserRepository] User Update failed when updating User with UserId {UserId}", user.Id);
             return false;
         }
     }

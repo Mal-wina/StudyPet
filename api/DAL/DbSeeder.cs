@@ -3,6 +3,7 @@ using StudyPet.Models;
 using StudyPet.Enums;
 using Microsoft.EntityFrameworkCore;
 
+namespace BasicStudyPet.DAL;
 public static class DbSeeder
 {
 

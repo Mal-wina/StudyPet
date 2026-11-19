@@ -3,11 +3,17 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using BasicStudyPet.DAL.Repositories;
 using SQLitePCL;
+using BasicStudyPet.DTOs;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using BasicStudyPet.DAL.Repositories;
 
 namespace BasicStudyPet.Controllers;
 
 [Authorize]
-public class ModuleController : Controller
+[ApiController]
+[Route("api/[controller]")]
+public class ModuleController : ControllerBase
 {
     private readonly IModuleRepository _moduleRepository;
     private readonly ILogger<ModuleController> _logger;
@@ -19,138 +25,141 @@ public class ModuleController : Controller
     }
 
 
-    public async Task<IActionResult> Index()
+    [HttpGet]
+    public async Task<IActionResult> GetAllModules()
     {
         var modules = await _moduleRepository.GetAllAsync();
 
         if (modules == null)
         {
             _logger.LogWarning("[ModuleController] Failed to get modules");
-            return View(new List<Module>());
+            return StatusCode(500, "Internal server error");
         }
-        return View(modules);
-    }
 
-    public async Task<IActionResult> Details(int id)
+        var moduleDtos = modules.Select(m => new ModuleDto
+        {
+            Id = m.Id,
+            Name = m.Name,
+            Description = m.Description,
+        });
+
+
+        return Ok(moduleDtos);
+    }
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetModule(int id)
     {
         var module = await _moduleRepository.GetModuleWithTasksByIdAsync(id);
 
         if (module == null)
         {
             _logger.LogError("[ModuleController] Module not found with moduleId {ModuleId}", id);
-            return NotFound();
+            return NotFound("Module not found for the moduleId");
         }
 
-        return View(module);
-    }
 
-    [HttpGet]
-    [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> Create()
-    {
-        var moduleCount = await _moduleRepository.CountAsync();
-
-
-        if (moduleCount == null)
+        var moduleDetailDto = new ModuleDetailDto
         {
+            Id = module.Id,
+            Name = module.Name,
+            Description = module.Description,
+            Tasks = module.AllTasks
+            .OrderBy(t => t.SortOrder)
+            .Select(t => new ModuleTaskDto
+            {
+                Id = t.Id,
+                Question = t.Question,
+                SortOrder = t.SortOrder,
+                Options = t.Options.Select(o => new TaskOptionDto
+                {
+                    Id = o.Id,
+                    Text = o.Text
 
-            _logger.LogWarning("[ModuleController] Failed to get moduleCount");
-            return RedirectToAction("Index", "Home");
-        }
+                }).ToList()
+            }).ToList()
+        };
 
-        if (moduleCount >= 12)
-        {
-            _logger.LogInformation("[ModuleController] Maximum number of modules has been reached");
-            return RedirectToAction("Index", "Home");
-        }
-
-
-        return View();
+        return Ok(moduleDetailDto);
     }
 
     [HttpPost]
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> Create(Module module)
+    public async Task<IActionResult> Create([FromBody] ModuleDto moduleDto)
     {
+        if (moduleDto == null)
+        {
+            return BadRequest("Module can not be null");
+
+        }
+
         var moduleCount = await _moduleRepository.CountAsync();
         if (moduleCount == null)
         {
-            ModelState.AddModelError("", "Something went wrong. Please try again.");
             _logger.LogWarning("[ModuleController] Failed to get moduleCount");
-            return View(module);
+            return StatusCode(500, "Internal server error");
         }
         if (moduleCount >= 12)
         {
-            ModelState.AddModelError("", "The maximum number of modules is 12.");
             _logger.LogWarning("[ModuleController] Maximum number of modules has been reached");
-            return View(module);
+            return BadRequest("Can not exceed maximum of 12 modules");
         }
-        if (!ModelState.IsValid)
+
+        Module module = new Module
         {
-            _logger.LogWarning("[ModuleController] Module creation form invalid");
-            return View(module);
-        }
+            Name = moduleDto.Name,
+            Description = moduleDto.Description
+
+        };
 
         if (!await _moduleRepository.CreateAsync(module))
         {
             _logger.LogError("[ModuleController] Failed to create module for {ModuleName}", module.Name);
-            ModelState.AddModelError("", "Failed to create module");
-            return View(module);
+            return StatusCode(500, "Internal server error, failed to create module");
         }
 
         _logger.LogInformation("[ModuleController] Module created with moduleId {ModuleId}", module.Id);
 
-        return RedirectToAction("Details", new { id = module.Id });
+        ModuleDto returnDto = MapEntityToDto(module);
+
+        return CreatedAtAction(nameof(GetModule), new { id = module.Id }, returnDto);
     }
 
-    [HttpGet]
+    [HttpPut("{id}")]
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> Edit(int id)
+    public async Task<IActionResult> Update(int id, [FromBody] ModuleDto moduleDto)
     {
-        var module = await _moduleRepository.GetModuleByIdAsync(id);
-
-        if (module == null)
+        if (moduleDto == null)
         {
-            _logger.LogError("[ModuleController] Module not found with moduleId {ModuleId}", id);
-            return NotFound();
+            _logger.LogError("[ModuleController] Module data was null at update");
+            return BadRequest("Module data can not be null");
         }
 
-        return View(module);
-    }
-
-    [HttpPost]
-    [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> Edit(Module module)
-    {
-        var existing = await _moduleRepository.GetModuleByIdAsync(module.Id);
+        var existing = await _moduleRepository.GetModuleByIdAsync(id);
 
         if (existing == null)
         {
-            _logger.LogError("[ModuleController] Module not found with moduleId {ModuleId}", module.Id);
-            return NotFound();
+            _logger.LogError("[ModuleController] Module not found with moduleId {ModuleId}", id);
+            return NotFound("Module not found");
         }
 
-        if (!ModelState.IsValid)
-        {
-            _logger.LogWarning("[ModuleController] Module edit form invalid for module with moduleId {ModuleId}", module.Id);
-            return View(module);
-        }
 
-        existing.Name = module.Name;
+        existing.Name = moduleDto.Name;
+        existing.Description = moduleDto.Description;
 
         if (!await _moduleRepository.UpdateAsync(existing))
         {
-            _logger.LogError("[ModuleController] Failed to edit module with {ModuleName}", module.Name);
-            ModelState.AddModelError("", "Failed to edit module");
-            return View(module);
+            _logger.LogError("[ModuleController] Failed to update module with {ModuleName}", moduleDto.Name);
+            return StatusCode(500, "Internal server error");
         }
 
-        _logger.LogInformation("[ModuleController] Module updated with moduleId {ModuleId}", module.Id);
-        return RedirectToAction("Details", new { id = module.Id });
+        ModuleDto returnDto = MapEntityToDto(existing);
+
+        _logger.LogInformation("[ModuleController] Module updated with moduleId {ModuleId}", existing.Id);
+        return Ok(returnDto);
     }
 
 
-    [HttpPost]
+    [HttpDelete("{id}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
@@ -159,7 +168,7 @@ public class ModuleController : Controller
         if (module == null)
         {
             _logger.LogError("[ModuleController] Module not found with moduleId {ModuleId}", id);
-            return NotFound();
+            return NotFound("Module not found");
         }
 
         if (!await _moduleRepository.DeleteAsync(module.Id))
@@ -169,6 +178,19 @@ public class ModuleController : Controller
         }
 
         _logger.LogInformation("[ModuleController] Deleted module with moduleId {ModuleId}", id);
-        return RedirectToAction("Index", "Home");
+        return NoContent();
+    }
+
+
+
+
+    private static ModuleDto MapEntityToDto(Module module)
+    {
+        return new ModuleDto
+        {
+            Id = module.Id,
+            Name = module.Name,
+            Description = module.Description
+        };
     }
 }
