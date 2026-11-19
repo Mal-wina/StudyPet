@@ -37,6 +37,8 @@ builder.Services.AddScoped<ITaskAttemptLogRepository, TaskAttemptLogRepository>(
 builder.Services.AddScoped<IAchievementRepository, AchievementRepository>();
 builder.Services.AddScoped<IQuestRepository, QuestRepository>();
 
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddAuthorization();
 builder.Services.AddAuthentication(options =>
