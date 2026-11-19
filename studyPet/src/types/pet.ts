@@ -7,7 +7,7 @@ export const PetType = {
 
 export type PetType = typeof PetType[keyof typeof PetType];
 
-export interface Pet {
+export interface PetDto {
     id: number; //Is this petId or
     name: string;
     weightGrams: number;
@@ -16,11 +16,11 @@ export interface Pet {
 
 
 //CreatePet is also for a pet object but it only includes the attributes that are relevent for the user to determine during creation
-export interface CreatePet {
+export interface CreatePetDto {
     name: string;
     petType: PetType;
 }
 
-export interface UpdatePet {
+export interface UpdatePetDto {
     name: string;
 }

@@ -1,39 +1,39 @@
-import type { CreatePet, Pet, UpdatePet } from "../types/pet";
+import type { CreatePetDto, PetDto, UpdatePetDto } from "../types/pet";
 import { API_URL, getAuthHeaders, handleResponse } from "../shared/apiHelpers";
 
 
-export async function getCurrentPet(): Promise<Pet> {
+export async function getCurrentPet(): Promise<PetDto> {
     const response = await fetch(`${API_URL}/api/pet/current`,{
         method: 'GET', //Get by default, putting it here to get used to the syntax
         headers: getAuthHeaders(),
     });
-    return handleResponse<Pet>(response);
+    return handleResponse<PetDto>(response);
 }
 
-export async function getPetById(id: number): Promise<Pet> {
+export async function getPetById(id: number): Promise<PetDto> {
     const response = await fetch(`${API_URL}/api/pet/${id}`, {
         method: 'GET',
         headers: getAuthHeaders(),
     });
-    return handleResponse<Pet>(response);
+    return handleResponse<PetDto>(response);
 }
 
-export async function createPet(pet: CreatePet): Promise<Pet> {
+export async function createPet(pet: CreatePetDto): Promise<PetDto> {
     const response = await fetch(`${API_URL}/api/pet/create`, {
         method: 'POST',
         headers: getAuthHeaders(),
         body: JSON.stringify(pet),
     });
-    return handleResponse<Pet>(response);
+    return handleResponse<PetDto>(response);
 }
 
-export async function updatePet(id: number, pet: UpdatePet): Promise<Pet> {
+export async function updatePet(id: number, pet: UpdatePetDto): Promise<PetDto> {
     const response = await fetch(`${API_URL}/api/pet/update/${id}`, {
         method: 'PUT',
         headers: getAuthHeaders(),
         body: JSON.stringify(pet),
     });
-    return handleResponse<Pet>(response);
+    return handleResponse<PetDto>(response);
 }
 
 export async function deletePet(id: number): Promise<void> {
