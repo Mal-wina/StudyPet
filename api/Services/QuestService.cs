@@ -1,9 +1,6 @@
 using StudyPet.DAL;
 using StudyPet.Enums;
 using StudyPet.Models;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration.UserSecrets;
 using StudyPet.DAL.Repositories;
 
 

@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using StudyPet.Models;
-using StudyPet.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using StudyPet.Services;
@@ -10,6 +9,7 @@ using System.Security.Claims;
 using StudyPet.DTOs;
 
 namespace StudyPet.Controllers;
+
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
@@ -36,7 +36,7 @@ public class HomeController : ControllerBase
 
     }
 
-    
+
     [HttpGet]
     public async Task<IActionResult> GetDashboard()
     {
@@ -62,7 +62,7 @@ public class HomeController : ControllerBase
             .ToList();
 
         var completedModules = await _moduleRepository.CountCompletedModulesAsync(userId);
-        
+
         if (completedModules == null)
         {
             _logger.LogWarning("[HomeController] Could not count completed modules for user with userId {UserId}", userId);
@@ -109,8 +109,8 @@ public class HomeController : ControllerBase
             UserQuests = userQuests.Where(userQuest => userQuest != null)
                         .Select(UserQuest => new UserQuestDto)
                         {
-                            Id = UserQuest!.Id,
-                            Name
+                Id = UserQuest!.Id,
+                Name
             }
         }
 

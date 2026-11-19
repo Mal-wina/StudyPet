@@ -4,15 +4,23 @@ namespace StudyPet.Services;
 
 public class StreakService
 {
+    public static DateOnly GetNorwayToday()
+    {
+        var norwayZone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Oslo");
+        DateTimeOffset norwayTime = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, norwayZone);
+        return DateOnly.FromDateTime(norwayTime.DateTime);
+    }
+
+    public int GetCurrentStreak(User user)
+    {
+        var today = GetNorwayToday();
+        return user.LastActiveDate >= today.AddDays(-1) ? user.Streak : 0;
+    }
     public void UpdateStreak(User user)
     {
         // changing the UTC timezone to norwegian timezone 
-        var norwayZone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Oslo");
 
-        DateTimeOffset utcNow = DateTimeOffset.UtcNow;
-        DateTimeOffset norwayTime = TimeZoneInfo.ConvertTime(utcNow, norwayZone);
-
-        DateOnly norwayToday = DateOnly.FromDateTime(norwayTime.DateTime);
+        var norwayToday = GetNorwayToday();
 
         if (user.LastActiveDate == norwayToday)
         {

@@ -1,7 +1,5 @@
-using StudyPet.DAL;
 using StudyPet.Enums;
 using StudyPet.Models;
-using Microsoft.EntityFrameworkCore;
 using StudyPet.DAL.Repositories;
 
 
