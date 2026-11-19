@@ -1,7 +1,7 @@
 
 
-using BasicStudyPet.Enums;
-using BasicStudyPet.Models;
+using StudyPet.Enums;
+using StudyPet.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace BasicStudyPet.DAL.Repositories;

@@ -1,12 +1,9 @@
-using BasicStudyPet.Models;
+using StudyPet.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
-using BasicStudyPet.DAL.Repositories;
-using SQLitePCL;
-using BasicStudyPet.DTOs;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Authorization;
-using BasicStudyPet.DAL.Repositories;
+using StudyPet.DAL.Repositories;
+using StudyPet.DTOs;
+
 
 namespace BasicStudyPet.Controllers;
 

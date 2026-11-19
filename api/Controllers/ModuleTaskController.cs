@@ -1,13 +1,13 @@
-using BasicStudyPet.Models;
+using StudyPet.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using BasicStudyPet.Services;
-using BasicStudyPet.Enums;
+using StudyPet.Services;
+using StudyPet.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using BasicStudyPet.ViewModels;
-using BasicStudyPet.DAL.Repositories;
-namespace BasicStudyPet.Controllers;
+using StudyPet.ViewModels;
+using StudyPet.DAL.Repositories;
+namespace StudyPet.Controllers;
 
 [Authorize]
 public class ModuleTaskController : Controller

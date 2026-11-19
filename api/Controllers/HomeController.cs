@@ -7,11 +7,13 @@ using Microsoft.AspNetCore.Authorization;
 using StudyPet.Services;
 using StudyPet.DAL.Repositories;
 using System.Security.Claims;
+using StudyPet.DTOs;
 
 namespace StudyPet.Controllers;
-
+[ApiController]
+[Route("api/[controller]")]
 [Authorize]
-public class HomeController : Controller
+public class HomeController : ControllerBase
 {
 
     private readonly ILogger<HomeController> _logger;
@@ -65,23 +67,52 @@ public class HomeController : Controller
         {
             _logger.LogWarning("[HomeController] Could not count completed modules for user with userId {UserId}", userId);
         }
-        var model = new DashboardViewModel
+
+        var topPets =
+            await _leaderboardRepository.GetStudentPetsPageAsync(1, 4) ?? new List<Pet>();
+
+        var modules =
+            await _moduleRepository.GetAllAsync() ?? new List<Module>();
+
+        var dashboardDto = new DashboardDto
         {
-            CurrentUser = currentUser,
+            Nickname = currentUser.Nickname,
+            ProfilePicture = currentUser.ProfilePicture,
+            Wallet = currentUser.Wallet,
+            Streak = currentUser.Streak,
 
-            CurrentPet = currentUser.Pet,
+            CurrentPet = currentUser.Pet == null ? null : new PetDto
+            {
+                Id = currentUser.Pet.Id,
+                Name = currentUser.Pet.Name,
+                PetType = currentUser.Pet.PetType,
+                WeightGrams = currentUser.Pet.WeightGrams
+            },
 
-            TopPets = await _leaderboardRepository.GetStudentPetsPageAsync(1, 4) ?? new List<Pet>(),
-            Modules = await _moduleRepository.GetAllAsync() ?? [],
+            TopPets = topPets.Select(pet => new PetDto
+            {
+                Id = pet.Id,
+                Name = pet.Name,
+                PetType = pet.PetType,
+                WeightGrams = pet.WeightGrams
+            }).ToList();
+
+            Modules = modules.Select(module => new ModuleDto
+            {
+                Id = module.Id,
+                Name = module.Name
+            }).ToList(),
+
             CompletedModules = completedModules ?? 0,
             TotalModules = await _moduleRepository.CountAsync() ?? 0,
-            UserQuests = userQuests,
-            UnlockedAchievements = unlockedAchievements
 
-        };
-
-        return View(model);
-    }
+            UserQuests = userQuests.Where(userQuest => userQuest != null)
+                        .Select(UserQuest => new UserQuestDto)
+                        {
+                            Id = UserQuest!.Id,
+                            Name
+            }
+        }
 
     [HttpPost]
     public async Task<IActionResult> ClaimQuest(int userQuestId)

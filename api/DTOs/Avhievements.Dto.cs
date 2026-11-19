@@ -1,4 +1,4 @@
-using BasicStudyPet.Enums;
+using StudyPet.Enums;
 
 namespace BasicStudyPet.DTOs;
 

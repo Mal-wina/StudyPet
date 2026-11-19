@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using BasicStudyPet.ViewModels;
-using BasicStudyPet.Models;
-using BasicStudyPet.DAL.Repositories;
+using StudyPet.ViewModels;
+using StudyPet.Models;
+using StudyPet.DAL.Repositories;
 using Microsoft.AspNetCore.Authorization;
 
 namespace BasicStudyPet.Controllers;

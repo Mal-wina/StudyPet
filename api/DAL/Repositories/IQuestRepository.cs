@@ -1,7 +1,7 @@
-using BasicStudyPet.Models;
-using BasicStudyPet.Enums;
+using StudyPet.Models;
+using StudyPet.Enums;
 
-namespace BasicStudyPet.DAL.Repositories;
+namespace StudyPet.DAL.Repositories;
 
 public interface IQuestRepository
 {
