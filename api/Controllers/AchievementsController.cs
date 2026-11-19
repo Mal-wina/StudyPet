@@ -1,10 +1,10 @@
-using BasicStudyPet.DAL.Repositories;
-using BasicStudyPet.DTOs;
-using BasicStudyPet.Enums;
+using StudyPet.DAL.Repositories;
+using StudyPet.DTOs;
+using StudyPet.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using BasicStudyPet.Models;
+using StudyPet.Models;
 
 namespace BasicStudyPet.Controllers;
 

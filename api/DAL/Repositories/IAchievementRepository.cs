@@ -1,8 +1,9 @@
 
-using BasicStudyPet.Enums;
-using BasicStudyPet.Models;
 
-namespace BasicStudyPet.DAL.Repositories;
+using StudyPet.Models;
+using StudyPet.Enums;
+
+namespace StudyPet.DAL.Repositories;
 
 public interface IAchievementRepository
 {

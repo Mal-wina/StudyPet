@@ -1,6 +1,6 @@
-using BasicStudyPet.DAL.Repositories;
-using BasicStudyPet.DTOs;
-using BasicStudyPet.Models;
+using StudyPet.DAL.Repositories;
+using StudyPet.DTOs;
+using StudyPet.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;

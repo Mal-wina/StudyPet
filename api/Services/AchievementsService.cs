@@ -1,9 +1,12 @@
-using BasicStudyPet.DAL.Repositories;
-using BasicStudyPet.Enums;
-using BasicStudyPet.Models;
+using StudyPet.DAL;
+using StudyPet.Enums;
+using StudyPet.Models;
+using Microsoft.EntityFrameworkCore;
+using StudyPet.DAL.Repositories;
 
 
-namespace BasicStudyPet.Services;
+
+namespace StudyPet.Services;
 
 public class AchievementService
 {

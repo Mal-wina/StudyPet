@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using BasicStudyPet.Enums;
+using StudyPet.Enums;
 
-namespace BasicStudyPet.DTOs;
+namespace StudyPet.DTOs;
 
 public class PetDto
 {

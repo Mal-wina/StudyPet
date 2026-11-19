@@ -1,10 +1,10 @@
 
 
-using BasicStudyPet.Enums;
-using BasicStudyPet.Models;
+using StudyPet.Models;
+using StudyPet.Enums;
 using Microsoft.EntityFrameworkCore;
 
-namespace BasicStudyPet.DAL.Repositories;
+namespace StudyPet.DAL.Repositories;
 
 public class AchievementRepository : IAchievementRepository
 {

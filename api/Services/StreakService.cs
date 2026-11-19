@@ -1,6 +1,6 @@
-using BasicStudyPet.Models;
+using StudyPet.Models;
 
-namespace BasicStudyPet.Services;
+namespace StudyPet.Services;
 
 public class StreakService
 {

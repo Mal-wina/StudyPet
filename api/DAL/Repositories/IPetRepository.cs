@@ -1,7 +1,7 @@
-using BasicStudyPet.Enums;
-using BasicStudyPet.Models;
+using StudyPet.Enums;
+using StudyPet.Models;
 
-namespace BasicStudyPet.DAL.Repositories;
+namespace StudyPet.DAL.Repositories;
 
 
 public interface IPetRepository

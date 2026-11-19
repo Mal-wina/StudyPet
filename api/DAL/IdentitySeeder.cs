@@ -1,7 +1,7 @@
-using BasicStudyPet.Models;
+using StudyPet.Models;
 using Microsoft.AspNetCore.Identity;
 
-namespace BasicStudyPet.DAL;
+namespace StudyPet.DAL;
 
 public static class IdentitySeeder
 {

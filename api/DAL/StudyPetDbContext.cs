@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using BasicStudyPet.Models;
+using StudyPet.Models;
 
-namespace BasicStudyPet.DAL;
+namespace StudyPet.DAL;
 
 public class StudyPetDbContext : IdentityDbContext<User>
 {
