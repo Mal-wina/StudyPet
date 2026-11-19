@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using StudyPet.Models;
 
-namespace BasicStudyPet.Controllers;
+namespace StudyPet.Controllers;
 
 [Authorize]
 [ApiController]

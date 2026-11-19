@@ -4,7 +4,7 @@ using StudyPet.Enums;
 using StudyPet.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace BasicStudyPet.DAL.Repositories;
+namespace StudyPet.DAL.Repositories;
 
 public class QuestRepository : IQuestRepository
 {

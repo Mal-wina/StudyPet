@@ -1,7 +1,7 @@
-using BasicStudyPet.DAL;
-using BasicStudyPet.DAL.Repositories;
-using BasicStudyPet.Models;
-using BasicStudyPet.Services;
+using StudyPet.DAL;
+using StudyPet.DAL.Repositories;
+using StudyPet.Models;
+using StudyPet.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Text;

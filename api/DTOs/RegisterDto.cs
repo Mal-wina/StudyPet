@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace BasicStudyPet.DTOs;
+namespace StudyPet.DTOs;
 
 public class RegisterDto
 {

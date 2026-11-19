@@ -1,6 +1,6 @@
 using StudyPet.Enums;
 
-namespace BasicStudyPet.DTOs;
+namespace StudyPet.DTOs;
 
 public class AchievementDto
 {

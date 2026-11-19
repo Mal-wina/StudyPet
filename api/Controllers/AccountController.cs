@@ -5,7 +5,7 @@ using StudyPet.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 
-namespace BasicStudyPet.Controllers;
+namespace StudyPet.Controllers;
 
 public class AccountController : Controller
 {

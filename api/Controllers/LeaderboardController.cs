@@ -4,7 +4,7 @@ using StudyPet.Models;
 using StudyPet.DAL.Repositories;
 using Microsoft.AspNetCore.Authorization;
 
-namespace BasicStudyPet.Controllers;
+namespace StudyPet.Controllers;
 
 [Authorize]
 public class LeaderboardController : Controller

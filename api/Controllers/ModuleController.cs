@@ -5,7 +5,7 @@ using StudyPet.DAL.Repositories;
 using StudyPet.DTOs;
 
 
-namespace BasicStudyPet.Controllers;
+namespace StudyPet.Controllers;
 
 [Authorize]
 [ApiController]
