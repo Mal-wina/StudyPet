@@ -1,13 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
-using StudyPet.ViewModels;
 using StudyPet.Models;
+using StudyPet.DTOs;
 using StudyPet.DAL.Repositories;
 using Microsoft.AspNetCore.Authorization;
 
 namespace StudyPet.Controllers;
 
 [Authorize]
-public class LeaderboardController : Controller
+[ApiController]
+[Route("api/[controller]")]
+public class LeaderboardController : ControllerBase
 {
     private readonly ILeaderboardRepository _leaderboardRepository;
     private readonly ILogger<LeaderboardController> _logger;
@@ -17,7 +19,8 @@ public class LeaderboardController : Controller
         _logger = logger;
     }
 
-    public async Task<IActionResult> Index(int page = 1)
+    [HttpGet]
+    public async Task<IActionResult> GetLeaderboard([FromQuery] int page = 1)
     {
         if (page < 1)
         {
@@ -25,7 +28,6 @@ public class LeaderboardController : Controller
         }
 
         int pageSize = 8;
-
 
         var count = await _leaderboardRepository.CountStudentPetsAsync();
         if (count == null)
@@ -42,14 +44,21 @@ public class LeaderboardController : Controller
             pets = new List<Pet>();
         }
 
-        var model = new LeaderboardViewModel
+        var entries = pets.Select((pet, index) => new LeaderboardEntryDto
         {
-            Pets = pets,
+            Rank = (page - 1) * pageSize + index + 1,
+            PetName = pet.Name,
+            PetType = pet.PetType,
+            WeightGrams = pet.WeightGrams,
+            OwnerNickname = pet.User.Nickname
+        }).ToList();
+
+        return Ok(new LeaderboardPageDto
+        {
+            Entries = entries,
             CurrentPage = page,
             HasNextPage = totalPets > page * pageSize,
-            TotalPages = (int)Math.Ceiling((double)totalPets / pageSize)
-        };
-
-        return View(model);
+            TotalPages = Math.Max(1, (int)Math.Ceiling((double)totalPets / pageSize))
+        });
     }
 }
