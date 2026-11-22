@@ -5,6 +5,7 @@ namespace StudyPet.DTOs;
 
 public class SubmitAnswersDto
 {
+    [Range(1, int.MaxValue, ErrorMessage = "TaskId is required.")]
     public int ModuleId { get; set; }
 
     [MinLength(1, ErrorMessage = "Select an answer first.")]
