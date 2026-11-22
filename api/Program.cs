@@ -29,6 +29,7 @@ builder.Services.AddIdentity<User, IdentityRole>()
 builder.Services.AddScoped<QuestService>();
 builder.Services.AddScoped<AchievementService>();
 builder.Services.AddScoped<StreakService>();
+builder.Services.AddScoped<QuizService>();
 builder.Services.AddScoped<IPetRepository, PetRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IModuleRepository, ModuleRepository>();
