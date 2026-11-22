@@ -1,14 +1,14 @@
 
-using Microsoft.AspNetCore.Identity;
 using StudyPet.DAL.Repositories;
 using StudyPet.Models;
+using StudyPet.DTOs;
+using StudyPet.Enums;
 
 namespace StudyPet.Services;
 
 public class QuizService
 {
 
-    private readonly UserManager<User> _userManager;
     private readonly QuestService _questService;
     private readonly StreakService _streakService;
     private readonly ILogger<QuizService> _logger;
@@ -21,14 +21,12 @@ public class QuizService
     public QuizService(
         QuestService questService,
         StreakService streakService,
-        UserManager<User> userManager,
         ILogger<QuizService> logger,
         IUserRepository userRepository,
         ITaskAttemptLogRepository taskAttemptLogRepository,
         IModuleTaskRepository moduleTaskRepository,
         AchievementService achievementService)
     {
-        _userManager = userManager;
         _questService = questService;
         _streakService = streakService;
         _logger = logger;
@@ -42,36 +40,24 @@ public class QuizService
 
     public async Task<SubmitResultDto> SubmitAnswersAsync(string userId, SubmitAnswersDto dto)
     {
-        if (answers == null || answers.Count == 0)
-        {
-            TempData["SubmitMessage"] = "Select an answer first.";
-            return RedirectToAction("Details", "Module", new { id = moduleId });
-        }
 
-        var userId = _userManager.GetUserId(User)!;
+        var result = new SubmitResultDto();
+        bool wasCompletedBefore = await IsModuleCompletedAsync(userId, dto.ModuleId);
 
-        foreach (var answer in answers)
+        foreach (var answer in dto.Answers)
         {
-            int taskId = answer.Key;
-            int optionId = answer.Value;
+            int taskId = answer.TaskId;
+            int optionId = answer.OptionId;
 
             var option = await _moduleTaskRepository.GetOptionWithTaskAsync(taskId, optionId);
 
             if (option == null)
             {
-                _logger.LogError("[ModuleTaskController] Option not found for TaskId {TaskId} and OptionId {OptionId}", taskId, optionId);
+                _logger.LogError("[QuizService] Option not found for TaskId {TaskId} and OptionId {OptionId}", taskId, optionId);
 
                 continue;
             }
 
-            if (option.IsCorrect)
-            {
-                TempData[$"AnswerFeedback_{taskId}"] = "Correct Answer!";
-            }
-            else
-            {
-                TempData[$"AnswerFeedback_{taskId}"] = $"Incorrect answer.";
-            }
 
             bool hasEarlierAttempts = await _taskAttemptsLogRepository.HasEarlierAttemptsAsync(userId, taskId);
 
@@ -90,16 +76,21 @@ public class QuizService
                     if (player != null && difficulty != null)
                     {
                         coinsEarned = difficulty.CoinsGranted;
-                        player.Wallet += difficulty.CoinsGranted;
-                        await _questService.RecordProgress(userId, QuestType.CoinsEarned, difficulty.CoinsGranted);
-                        if (!await _userRepository.UpdateAsync(player))
+                        player.Wallet += coinsEarned;
+
+                        if (await _userRepository.UpdateAsync(player))
                         {
-                            _logger.LogError("[ModuleTaskController] Failed to save {Coins} coins for user with userId {UserId} on TaskId {TaskId}", coinsEarned, userId, taskId);
+                            await _questService.RecordProgress(userId, QuestType.CoinsEarned, coinsEarned);
+                        }
+                        else
+                        {
+                            _logger.LogError("[QuizService] Failed to save {Coins} coins for user with userId {UserId} on TaskId {TaskId}", coinsEarned, userId, taskId);
+                            coinsEarned = 0;
                         }
                     }
                     else
                     {
-                        _logger.LogWarning("[ModuleTaskController] Could not reward coins for TaskId {TaskId}, user or difficulty missing", taskId);
+                        _logger.LogWarning("[QuizService] Could not reward coins for TaskId {TaskId}, user or difficulty missing", taskId);
                     }
                 }
             }
@@ -115,8 +106,17 @@ public class QuizService
 
             if (!await _taskAttemptsLogRepository.CreateAsync(taskAttempt))
             {
-                _logger.LogError("[ModuleTaskController] Failed to save task attempt for user with userId {UserId} on TaskId {TaskId}", userId, taskId);
+                _logger.LogError("[QuizService] Failed to save task attempt for user with userId {UserId} on TaskId {TaskId}", userId, taskId);
             }
+
+            result.Results.Add(new AnswerResultDto
+            {
+                TaskId = taskId,
+                IsCorrect = option.IsCorrect,
+                CoinsEarned = coinsEarned,
+                AlreadySolved = alreadySolved
+            });
+            result.TotalCoinsEarned += coinsEarned;
 
             if (option.IsCorrect && !alreadySolved)
             {
@@ -127,12 +127,12 @@ public class QuizService
                     _streakService.UpdateStreak(player);
                     if (!await _userRepository.UpdateAsync(player))
                     {
-                        _logger.LogError("[ModuleTaskController] Failed to save streak for user with userId {UserId}", userId);
+                        _logger.LogError("[QuizService] Failed to save streak for user with userId {UserId}", userId);
                     }
                 }
                 else
                 {
-                    _logger.LogError("[ModuleTaskController] Could not update streak: user not found with userId {UserId}", userId);
+                    _logger.LogError("[QuizService] Could not update streak: user not found with userId {UserId}", userId);
                 }
                 await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
             }
@@ -143,16 +143,19 @@ public class QuizService
             }
         }
 
-        if (await IsModuleCompletedAsync(userId, moduleId))
+        if (!wasCompletedBefore && await IsModuleCompletedAsync(userId, dto.ModuleId))
         {
-            TempData["ModuleCompleted"] = "You completed the module!";
+            result.ModuleCompleted = true;
             await _questService.RecordProgress(userId, QuestType.CompleteModules, 1);
         }
         await _achievementService.CheckAchievementsAsync(userId, AchievementType.TasksCompleted);
         await _achievementService.CheckAchievementsAsync(userId, AchievementType.FirstTryCorrect);
         await _achievementService.CheckAchievementsAsync(userId, AchievementType.ModulesCompleted);
 
-        return RedirectToAction("Details", "Module", new { id = moduleId });
+        var user = await _userRepository.GetUserByIdAsync(userId);
+        result.Wallet = user?.Wallet ?? 0;
+
+        return result;
 
     }
 

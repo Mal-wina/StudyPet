@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using StudyPet.DTOs;
 using StudyPet.DAL.Repositories;
+using Microsoft.AspNetCore.Identity;
+using StudyPet.Services;
 
 namespace StudyPet.Controllers;
 
@@ -14,22 +16,31 @@ public class ModuleTaskController : ControllerBase
     private readonly ILogger<ModuleTaskController> _logger;
     private readonly IModuleTaskRepository _moduleTaskRepository;
     private readonly IModuleRepository _moduleRepository;
+    private readonly UserManager<User> _userManager;
+    private readonly QuizService _quizService;
 
 
     public ModuleTaskController(
         IModuleRepository moduleRepository,
         IModuleTaskRepository moduleTaskRepository,
-        ILogger<ModuleTaskController> logger)
+        ILogger<ModuleTaskController> logger,
+        UserManager<User> userManager,
+        QuizService quizService)
     {
         _moduleTaskRepository = moduleTaskRepository;
         _moduleRepository = moduleRepository;
         _logger = logger;
+        _userManager = userManager;
+        _quizService = quizService;
     }
 
 
-    [HttpPost]
-    public async Task<IActionResult> SubmitAnswer(int moduleId, Dictionary<int, int>? answers)
+    [HttpPost("submit")]
+    public async Task<IActionResult> SubmitAnswer([FromBody] SubmitAnswersDto dto)
     {
+        var userId = _userManager.GetUserId(User)!;
+        var result = await _quizService.SubmitAnswersAsync(userId, dto);
+        return Ok(result);
 
     }
 
