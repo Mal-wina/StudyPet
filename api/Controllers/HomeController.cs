@@ -95,7 +95,7 @@ public class HomeController : ControllerBase
                 Name = pet.Name,
                 PetType = pet.PetType,
                 WeightGrams = pet.WeightGrams
-            }).ToList();
+            }).ToList(),
 
             Modules = modules.Select(module => new ModuleDto
             {
@@ -106,13 +106,31 @@ public class HomeController : ControllerBase
             CompletedModules = completedModules ?? 0,
             TotalModules = await _moduleRepository.CountAsync() ?? 0,
 
-            UserQuests = userQuests.Where(userQuest => userQuest != null)
-                        .Select(UserQuest => new UserQuestDto)
-                        {
-                Id = UserQuest!.Id,
-                Name
-            }
+             UserQuests = userQuests
+                .Where(uq => uq != null)
+                .Select(uq => new UserQuestDto
+                {
+                    Id = uq!.Id,
+                    Name = uq.DailyQuest.Quest.Name,          
+                    Progress = uq.Progress,        
+                    TargetValue = uq.DailyQuest.Quest.TargetValue,
+                    IconUrl = uq.DailyQuest.Quest.IconUrl,
+                    CointsGranted = uq.DailyQuest.Quest.CoinsGranted,
+                    CompletedAt = uq.CompletedAt,
+                    ClaimedAt = uq.ClaimedAt
+                })
+                .ToList(),
+
+            UnlockedAchievements = unlockedAchievements.Select(a => new AchievementDto
+            {
+                Id = a.Id,
+                Name = a.Name
+            }).ToList()
+        };
+
+        return Ok(dashboardDto);
         }
+        
 
     [HttpPost]
     public async Task<IActionResult> ClaimQuest(int userQuestId)
@@ -130,14 +148,4 @@ public class HomeController : ControllerBase
         return RedirectToAction(nameof(Index));
     }
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
-
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-    }
 }

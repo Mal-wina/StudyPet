@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using StudyPet.ViewModels;
 using StudyPet.DAL.Repositories;
+using StudyPet.DTOs;
 namespace StudyPet.Controllers;
 
 [Authorize]
@@ -175,7 +176,7 @@ public class ModuleTaskController : Controller
     {
         await PopulateDropdowns();
 
-        var model = new ModuleTaskViewModel
+        var model = new ModuleTaskDto
         {
             ModuleId = moduleId
         };
@@ -185,7 +186,7 @@ public class ModuleTaskController : Controller
 
     [Authorize(Roles = "Admin")]
     [HttpPost]
-    public async Task<IActionResult> Create(ModuleTaskViewModel model)
+    public async Task<IActionResult> Create(ModuleTaskDto model)
     {
         if (!ModelState.IsValid)
         {
@@ -253,7 +254,7 @@ public class ModuleTaskController : Controller
         }
 
         var options = task.Options.ToList();
-        var model = new ModuleTaskViewModel
+        var model = new ModuleTaskDto
         {
             Id = task.Id,
             ModuleId = task.ModuleId,
