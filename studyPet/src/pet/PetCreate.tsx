@@ -1,50 +1,90 @@
 import './pet.css'
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import './pet.css';
+
+const PET_TYPES = ['Owl', 'Wolf', 'Bunny', 'Fox'];
+const API_URL = 'http://localhost:5173/api/pet';
 
 function PetCreate(){
+    const [name, setName] = useState('');
+    const [petType, setPetType] = useState('');
+    const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
+
+    const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault(); // stop the browser from doing a normal form post
+
+    if (!petType) return setError('Choose a pet.');
+    if (!name.trim()) return setError('Give your pet a name.');
+
+    setLoading(true);
+    setError(null);
+
+    try {
+        const response = await fetch(`${API_URL}/create`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include', // sends the login cookie (see step 3)
+        body: JSON.stringify({ name, petType }),
+        });
+
+        if (!response.ok) {
+        const message = await response.text();
+        throw new Error(message || `Request failed (${response.status})`);
+        }
+
+        const createdPet = await response.json();
+        console.log('Created:', createdPet);
+        navigate('/pet'); // wherever the pet page lives
+    } catch (err) {
+        setError(err instanceof Error ? err.message : 'Something went wrong.');
+    } finally {
+        setLoading(false);
+    }
+};
 
 return(
-<section className="pet-page">
-    <section className="pet-card">
+    <section className="pet-page">
+      <section className="pet-card">
         <h1>Create Pet</h1>
-        <form asp-action="Create" method="post">
-            <div asp-validation-summary="ModelOnly" className="text-danger"></div>
-            
-            <div className="pet-selection">
-                <label className="pet-choice">
-                    <input asp-for="Type" type="radio" value="Owl" />
-                    <img src="/images/Owl.png" className="pet-picture" alt="Owl" />
-                </label>
-        
-                <label className="pet-choice">
-                    <input asp-for="Type" type="radio" value="Wolf" />
-                    <img src="/images/Wolf.png" className="pet-picture" alt="Wolf" />
-                </label>
-                
-                <label className="pet-choice">
-                    <input asp-for="Type" type="radio" value="Bunny" />
-                    <img src="/images/Bunny.png" className="pet-picture" alt="Bunny" />
-                </label>
+        <form onSubmit={handleSubmit}>
+          {error && <div className="text-danger">{error}</div>}
 
-                <label className="pet-choice">
-                    <input asp-for="Type" type="radio" value="Fox" />
-                    <img src="/images/Fox.png" className="pet-picture" alt="Fox" />
-                </label>
+          <div className="pet-selection">
+            {PET_TYPES.map((type) => (
+              <label key={type} className="pet-choice">
+                <input
+                  type="radio"
+                  name="petType"
+                  value={type}
+                  checked={petType === type}
+                  onChange={(e) => setPetType(e.target.value)}
+                />
+                <img src={`/images/${type}.png`} className="pet-picture" alt={type} />
+              </label>
+            ))}
+          </div>
 
-            </div>
-            <span asp-validation-for="Type" className="text-danger"></span>
+          <div className="form-group">
+            <label htmlFor="name">Name your pet</label>
+            <input
+              id="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Enter a name"
+            />
+          </div>
 
-        
-            <div className="form-group">
-                <label asp-for="Name">Name your pet</label>
-                <input asp-for="Name" placeholder="Enter a name" />
-                <span asp-validation-for="Name" className="text-danger"></span>
-            </div>
-
-            <button type="submit" className="all-buttons">Create Pet</button>
+          <button type="submit" className="all-buttons" disabled={loading}>
+            {loading ? 'Creating...' : 'Create Pet'}
+          </button>
         </form>
+      </section>
     </section>
-</section>
-)
-};
+  );
+}
+
 
 export default PetCreate;
