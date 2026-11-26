@@ -1,4 +1,4 @@
-/* module page */
+/* MODULE PAGE */
 
 .modules-page{
     background-color: #15172E;
@@ -85,7 +85,7 @@
     }
 }
 
-/* modules on dashboard */
+/* MODULE DETAILS */
 
 .module-details {
     width: 92%;
@@ -281,4 +281,33 @@
     .task-card-buttons {
         flex-wrap: wrap;
     }
+}
+
+/* ADMIN OPTIONS STYLING */
+
+.admin-module {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #15172E;
+    border: 1px solid #6a4779;
+    width: 600px;
+    max-width: 90%;
+    border-radius: 7px;
+    padding: 40px;
+    margin: auto;
+}
+
+.admin-module-form > div:first-of-type {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
 }
