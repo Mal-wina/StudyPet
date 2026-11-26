@@ -1,3 +1,4 @@
+/*
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using StudyPet.ViewModels;
@@ -124,3 +125,5 @@ public class AccountController : Controller
 
     }
 }
+
+*/
