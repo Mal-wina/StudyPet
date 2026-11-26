@@ -9,11 +9,12 @@ export function petTypeName(value: PetType): string{
     ) ?? 'Unknown';
 }
 
-export async function getCurrentPet(): Promise<PetDto> {
+export async function getCurrentPet(): Promise<PetDto | null> {
     const response = await fetch(`${API_URL}/api/pet/current`,{
         method: 'GET', //Get by default, putting it here to get used to the syntax
         headers: getAuthHeaders(),
     });
+    if (response.status === 404) return null;
     return handleResponse<PetDto>(response);
 }
 

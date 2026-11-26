@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { getCurrentPet, petTypeName } from './PetService';
 import { type PetDto } from '../types/pet';
+import { Navigate } from 'react-router-dom';
 
 
 
@@ -21,21 +22,22 @@ function PetDetails(){
 
     if (loading) return <p>Loading...</p>;
     if (error) return <p className="text-danger">{error}</p>;
-    if (!pet) return <p>You don't have a pet yet</p>;
+    if (!pet) return <Navigate to="/pet/create" replace />;
 
     return(
 <section className="pet-page">
    
     
     <div className="pet-card"> 
-        <h1>{pet.name}</h1>
+        <h1>Your Pet</h1>
         <img src={`/images/${petTypeName(pet.petType)}.png`} className="profile-pet-picture" alt="Owl" />
 
-        <h2>Terry</h2>
+        <h2>{pet.name}</h2>
 
-        <p>Weight: 50 KG</p>
+        <p>{pet.weightGrams} grams</p>
+        
 
-        <p>Type: Fox</p>
+        <p>Type: {pet.petType} </p>
 
         <div className="pet-options">
 
