@@ -3,26 +3,27 @@ import { useState } from "react";
 import { useAuth } from "../auth/AuthContext"
 import "./NavMenu.css";
 
+
 interface NavMenuProps {
     nickname: string;
     profilePicture: string;
     streak: number;
-    onLogout: () => void;
 }
 
 function NavMenu({
     nickname, 
     profilePicture,
-    streak, 
-    onLogout
+    streak
 }: NavMenuProps) {
-
+    
     const { logout } = useAuth();
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
 
+    
+
     const handleLogout = () => {
-        logout();
+        logout(),
         navigate('/login');
     }
 

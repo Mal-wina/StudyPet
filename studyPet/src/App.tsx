@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route} from 'react-router-dom'
 import HomePage from './home/HomePage'
 import './App.css'
 import NavMenu from './shared/NavMenu'
@@ -22,21 +22,17 @@ const queryClient = new QueryClient();
 
 
 function App() {
- 
-  const handleLogout = () => {
-    console.log("Logout");
-  };
+
 
 
   return (
     <QueryClientProvider client={queryClient}>
       <Router>
         <div className="app-layout">
-          <NavMenu 
+          <NavMenu  
             nickname="Test User"
             profilePicture="profile-picture-1.webp"
             streak={1}
-            onLogout={handleLogout}
             />
 
             <main className="page-content">
