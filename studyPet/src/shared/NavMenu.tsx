@@ -1,5 +1,6 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useAuth } from "../auth/AuthContext"
 import "./NavMenu.css";
 
 interface NavMenuProps {
@@ -16,7 +17,14 @@ function NavMenu({
     onLogout
 }: NavMenuProps) {
 
+    const { logout } = useAuth();
+    const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
+
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    }
 
     return (
         <>
@@ -82,7 +90,7 @@ function NavMenu({
                             </div>
                         </div>
                     
-                            <button type="button" className="logout-button">
+                            <button type="button" className="logout-button" onClick={handleLogout}>
                                 <i className="bi bi-box-arrow-right"></i>
                                 <span>Logout</span>
                             </button>

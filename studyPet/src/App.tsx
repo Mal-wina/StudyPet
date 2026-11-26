@@ -15,6 +15,7 @@ import ModulePage from './module/ModulePage';
 import Login from './auth/Login';
 import Register from './auth/Register';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import ProtectedRoute from './auth/ProtectedRoute';
 
 
 const queryClient = new QueryClient();
@@ -40,14 +41,16 @@ function App() {
 
             <main className="page-content">
               <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+
+                <Route element={<ProtectedRoute />}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/profile" element={<ProfileIndex />} />
                 <Route path="pet" element={<Pet />} />
                 <Route path="pet/create" element={<PetCreate />} />
                 <Route path="pet/details" element={<PetDetails />} />
                 <Route path="pet/edit" element={<PetEdit />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
                 <Route path="pet/delete" element={<PetDelete />} />
                 <Route path="achievements" element={<AchievementsIndex />} />
                 <Route path="modules" element={<ModulePage />} />
@@ -75,6 +78,7 @@ function App() {
                   />
                 }
                 />
+                </Route>
               </Routes>
             </main>
         </div>

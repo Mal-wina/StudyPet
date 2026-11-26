@@ -1,50 +1,77 @@
 import './pet.css'
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { createPet } from './PetService';
+import { PetType } from '../types/pet' 
+
+const PET_OPTIONS = Object.entries(PetType) as [keyof typeof PetType, PetType][];
 
 function PetCreate(){
+    const [name, setName] = useState('');
+    const [petType, setPetType] = useState<PetType | ''>('');
+    const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
+
+    const handleSubmit: React.ComponentProps<'form'>['onSubmit'] = async (e) => {
+    e.preventDefault(); 
+
+    if (petType === '') return setError('Choose a pet.');
+    if (!name.trim()) return setError('Give your pet a name.');
+
+    setLoading(true);
+    setError(null);
+
+    try {
+        await createPet({name, petType});
+        navigate('/pet');
+    } catch (err) {
+        setError(err instanceof Error ? err.message : 'Something went wrong.');
+    } finally {
+        setLoading(false);
+    }
+};
 
 return(
-<section className="pet-page">
-    <section className="pet-card">
+    <section className="pet-page">
+      <section className="pet-card">
         <h1>Create Pet</h1>
-        <form asp-action="Create" method="post">
-            <div asp-validation-summary="ModelOnly" className="text-danger"></div>
-            
-            <div className="pet-selection">
-                <label className="pet-choice">
-                    <input asp-for="Type" type="radio" value="Owl" />
-                    <img src="/images/Owl.png" className="pet-picture" alt="Owl" />
-                </label>
-        
-                <label className="pet-choice">
-                    <input asp-for="Type" type="radio" value="Wolf" />
-                    <img src="/images/Wolf.png" className="pet-picture" alt="Wolf" />
-                </label>
-                
-                <label className="pet-choice">
-                    <input asp-for="Type" type="radio" value="Bunny" />
-                    <img src="/images/Bunny.png" className="pet-picture" alt="Bunny" />
-                </label>
+        <form onSubmit={handleSubmit}>
+          {error && <div className="text-danger">{error}</div>}
 
-                <label className="pet-choice">
-                    <input asp-for="Type" type="radio" value="Fox" />
-                    <img src="/images/Fox.png" className="pet-picture" alt="Fox" />
-                </label>
+          <div className="pet-selection">
+            {PET_OPTIONS.map(([petName, value]) => (
+              <label key={value} className="pet-choice">
+                <input
+                  type="radio"
+                  name="petType"
+                  value={value}
+                  checked={petType === value}
+                  onChange={() => setPetType(value)}
+                />
+                <img src={`/images/${petName}.png`} className="pet-picture" alt={petName} />
+              </label>
+            ))}
+          </div>
 
-            </div>
-            <span asp-validation-for="Type" className="text-danger"></span>
+          <div className="form-group">
+            <label htmlFor="name">Name your pet</label>
+            <input
+              id="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Enter a name"
+            />
+          </div>
 
-        
-            <div className="form-group">
-                <label asp-for="Name">Name your pet</label>
-                <input asp-for="Name" placeholder="Enter a name" />
-                <span asp-validation-for="Name" className="text-danger"></span>
-            </div>
-
-            <button type="submit" className="all-buttons">Create Pet</button>
+          <button type="submit" className="all-buttons" disabled={loading}>
+            {loading ? 'Creating...' : 'Create Pet'}
+          </button>
         </form>
+      </section>
     </section>
-</section>
-)
-};
+  );
+}
+
 
 export default PetCreate;
