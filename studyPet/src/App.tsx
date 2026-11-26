@@ -11,6 +11,7 @@ import PetDelete from './pet/PetDelete';
 import ProfileIndex from './profile/ProfileIndex';
 import AchievementsIndex from './achievements/AchievementsIndex';
 import ModuleDetails from './module/ModuleDetails';
+import ModulePage from './module/ModulePage';
 import Login from './auth/Login';
 import Register from './auth/Register';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -52,6 +53,7 @@ function App() {
                 <Route path="pet/edit" element={<PetEdit />} />
                 <Route path="pet/delete" element={<PetDelete />} />
                 <Route path="achievements" element={<AchievementsIndex />} />
+                <Route path="modules" element={<ModulePage />} />
                 <Route path="modules/:id" element={<ModuleDetails />} />
                 <Route path="/leaderboard"
                 element={

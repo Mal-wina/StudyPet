@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "jsx-runtime": "^1.2.0"
+  }
+}
