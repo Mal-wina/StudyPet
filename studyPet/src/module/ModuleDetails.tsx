@@ -53,7 +53,7 @@ function ModuleDetails(){
         return <p>Loading module...</p>
     }
 
-    const letters = ["A", "B", "C", "D"];
+    const letters = ["A. ", "B. ", "C. ", "D. "];
 
     return(
         <section className="module-details">
@@ -115,7 +115,7 @@ function ModuleDetails(){
                                                         value={option.id} />
 
                                                     <span className='option-letter'>
-                                                        {letters[index]}
+                                                        {letters[index] }
                                                     </span>
 
                                                     {option.text}
