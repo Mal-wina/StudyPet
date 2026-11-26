@@ -89,12 +89,12 @@ function ModuleDetails(){
                     <h2>Questions</h2>
                 </div>
 
-                {module.allTasks.length === 0 ? (
+                {module.tasks.length === 0 ? (
                     <p>This module has no tasks yet.</p>    
                 ) : (
                     <div className='task-list'>
 
-                        {module.allTasks
+                        {module.tasks
                             .sort((a, b) => a.sortOrder - b.sortOrder)
                             .map((task) => (
                                 

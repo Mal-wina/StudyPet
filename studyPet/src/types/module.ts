@@ -20,7 +20,7 @@ export interface ModuleDetailDto{
         id: number;
         name: string;
         description: string | null;
-        allTasks: ModuleTaskDto[];
+        tasks: ModuleTaskDto[];
         
 }
 
