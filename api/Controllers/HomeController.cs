@@ -121,7 +121,7 @@ public class HomeController : ControllerBase
                 })
                 .ToList(),
 
-            UnlockedAchievements = unlockedAchievements.Select(a => new AchievementDto
+            UnlockedAchievements = unlockedAchievements.Select(a => new AchievementsDto
             {
                 Id = a.Id,
                 Name = a.Name

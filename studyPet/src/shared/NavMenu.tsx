@@ -67,6 +67,12 @@ function NavMenu({
                             <i className="bi bi-award-fill"></i>
                             <span>Achievements</span>
                         </NavLink>
+                        
+                        <NavLink to="/modules" className="sidebar-link">
+                            <i className="bi bi-book-fill"></i>
+                            <span>Modules</span>
+                        </NavLink>
+                        
 
                          <div className="streak-card">
                             <h3>Study Streak</h3>
