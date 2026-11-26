@@ -7,6 +7,7 @@ using StudyPet.Services;
 using StudyPet.DAL.Repositories;
 using System.Security.Claims;
 using StudyPet.DTOs;
+using StudyPet.Enums;
 
 namespace StudyPet.Controllers;
 
@@ -23,8 +24,9 @@ public class HomeController : ControllerBase
     private readonly UserManager<User> _userManager;
     private readonly QuestService _questService;
     private readonly IAchievementRepository _achievementRepository;
+    private readonly AchievementService _achievementService;
 
-    public HomeController(IUserRepository userRepository, ILeaderboardRepository leaderboardRepository, IModuleRepository moduleRepository, ILogger<HomeController> logger, UserManager<User> userManager, QuestService questService, IAchievementRepository achievementRepository)
+    public HomeController(IUserRepository userRepository, ILeaderboardRepository leaderboardRepository, IModuleRepository moduleRepository, ILogger<HomeController> logger, UserManager<User> userManager, QuestService questService, IAchievementRepository achievementRepository, AchievementService achievementService)
     {
         _userRepository = userRepository;
         _leaderboardRepository = leaderboardRepository;
@@ -33,6 +35,7 @@ public class HomeController : ControllerBase
         _logger = logger;
         _questService = questService;
         _achievementRepository = achievementRepository;
+        _achievementService = achievementService;
 
     }
 
@@ -117,7 +120,8 @@ public class HomeController : ControllerBase
                     IconUrl = uq.DailyQuest.Quest.IconUrl,
                     CointsGranted = uq.DailyQuest.Quest.CoinsGranted,
                     CompletedAt = uq.CompletedAt,
-                    ClaimedAt = uq.ClaimedAt
+                    ClaimedAt = uq.ClaimedAt,
+                    Description = uq.DailyQuest.Quest.Description,
                 })
                 .ToList(),
 
@@ -135,17 +139,17 @@ public class HomeController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> ClaimQuest(int userQuestId)
     {
+        var userId = _userManager.GetUserId(User)!;
 
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (!await _questService.ClaimQuest(userId!, userQuestId))
+        if (!await _questService.ClaimQuest(userId, userQuestId))
         {
-            _logger.LogWarning("[HomeController] Claiming quest with userQuestId {UserQuestId} failed for user with userId {UserId}", userQuestId, userId);
+        _logger.LogWarning("[HomeController] Claiming quest with userQuestId {UserQuestId} failed for user with userId {UserId}", userQuestId, userId);
+        return BadRequest(new { message = "Could not claim the quest." });
         }
-        else
-        {
-            _logger.LogInformation("[HomeController] User with userId {UserId} claimed quest with userQuestId {UserQuestId}", userId, userQuestId);
-        }
-        return RedirectToAction(nameof(Index));
+
+        _logger.LogInformation("[HomeController] User with userId {UserId} claimed quest with userQuestId {UserQuestId}", userId, userQuestId);
+        await _achievementService.CheckAchievementsAsync(userId, AchievementType.QuestsClaimed);
+        return Ok(new { message = "Quest claimed." });
     }
 
 }
