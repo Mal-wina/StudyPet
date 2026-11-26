@@ -1,8 +1,8 @@
 export const PetType = {
-    Owl: 0,
-    Fox: 1,
-    Bunny: 2,
-    Wolf: 3
+    Owl: 'Owl',
+    Fox: 'Fox',
+    Bunny: 'Bunny',
+    Wolf: 'Wolf'
 } as const;
 
 export type PetType = typeof PetType[keyof typeof PetType];
