@@ -138,6 +138,13 @@ public class PetRepository : IPetRepository
             pet.User.Wallet -= cost;
             pet.WeightGrams += weightGain;
 
+            _db.FeedingLog.Add(new FeedingLog
+            {
+                PetId = petId,
+                CoinsSpent = cost,
+                WeightGained = weightGain
+            });
+
             await _db.SaveChangesAsync();
             return FeedPetResult.Success;
         }
