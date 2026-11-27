@@ -19,6 +19,7 @@ import ProtectedRoute from './auth/ProtectedRoute';
 import ModuleCreate from './module/ModuleCreate';
 import ModuleEdit from './module/ModuleEdit';
 import AdminRoute from './auth/AdminRoute';
+import ModuleTaskEdit from './moduletask/ModuleTaskEdit';
 
 
 const queryClient = new QueryClient();
@@ -52,6 +53,7 @@ function App() {
                   <Route path="modules" element={<ModulePage />} />
                   <Route path="modules/:id" element={<ModuleDetails />} />
                   <Route element={<AdminRoute />}>
+                  <Route path="moduletasks/:id/edit" element={<ModuleTaskEdit />} />
                   <Route path="modules/create" element={<ModuleCreate />} />
                   <Route path="modules/:id/edit" element={<ModuleEdit />} />
                   </Route>
