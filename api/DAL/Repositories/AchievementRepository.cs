@@ -62,7 +62,10 @@ public class AchievementRepository : IAchievementRepository
 
                 case AchievementType.TasksCompleted:
                     return await _db.TaskAttemptLog
-                        .CountAsync(t => t.UserId == userId && t.IsCorrect);
+                        .Where(t => t.UserId == userId && t.IsCorrect && t.ModuleTaskId != null)
+                        .Select(t => t.ModuleTaskId)
+                        .Distinct()
+                        .CountAsync();
 
                 case AchievementType.FirstTryCorrect:
                     var firstAttempts = await _db.TaskAttemptLog
