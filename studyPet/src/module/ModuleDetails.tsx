@@ -2,7 +2,7 @@ import './Module.css'
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { deleteModule, getModuleById } from './ModuleService';
-import { submitAnswer } from '../moduletask/moduleTaskService';
+import { deleteTask, submitAnswer } from '../moduletask/moduleTaskService';
 import type { ModuleDetailDto } from '../types/module';
 
 function ModuleDetails(){
@@ -52,6 +52,32 @@ function ModuleDetails(){
             setError("Could not delete the module.");
         }
     };
+
+    const handleDeleteTask = async (taskId: number) => {
+        const confirmed = window.confirm("Are you sure you want to delete this question?");
+
+        if(!confirmed) return;
+
+        try {
+            await deleteTask(taskId);
+
+            setModule((currentModule) => {
+                if(!currentModule) return currentModule;
+
+                return {
+                    ...currentModule,
+                    tasks: currentModule.tasks.filter(
+                        task => task.id !== taskId
+                    )
+                };
+            });
+
+        } catch (error) {
+            console.error(error);
+            setError("Could not delete question.");
+        }
+    };
+    
 
     const handleSubmit = async (
         e: React.FormEvent<HTMLFormElement>
@@ -142,6 +168,14 @@ function ModuleDetails(){
             <div className="task-section">
                 <div className="task-title">
                     <h2>Questions</h2>
+
+                    {/* add tasks */}
+
+                    <Link to={`/modules/${module.id}/tasks/create`}
+                            className='all-buttons'>
+                            + Add Question
+                    </Link>
+
                 </div>
                 
                 {error && (
@@ -174,8 +208,10 @@ function ModuleDetails(){
                                     feedbackClass = "question-incorrect";
                                 }
 
+                            {/* questions for quiz */ }
+
                             return(
-                                
+
                                 <div className={`task-card ${feedbackClass}`} key={task.id}>
                                     <h3>Question {task.sortOrder}</h3>
 
@@ -218,21 +254,23 @@ function ModuleDetails(){
                                     
 
                                     <div className='task-card-buttons'>
+
                                         <Link to={`/moduletasks/${task.id}/edit`}
                                             className='task-button'>
                                                 Edit
                                         </Link>
 
-                                        <Link to={`/moduletasks/${task.id}/delete`}
+                                        <button type="button" onClick={() => handleDeleteTask(task.id)}
                                             className='task-button task-delete-button'>
                                                 Delete
-                                        </Link>
+                                        </button>
 
                                     </div>
                                 </div>
                             );
                         })}
                     </div>
+
                 <div className='submit-quiz'>
                     <button className='all-buttons' type="submit">
                         Submit Answers

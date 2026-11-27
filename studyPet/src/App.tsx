@@ -12,6 +12,7 @@ import ProfileIndex from './profile/ProfileIndex';
 import AchievementsIndex from './achievements/AchievementsIndex';
 import ModuleDetails from './module/ModuleDetails';
 import ModulePage from './module/ModulePage';
+import ModuleTaskCreate from './moduletask/ModuleTaskCreate';
 import Login from './auth/Login';
 import Register from './auth/Register';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -48,6 +49,7 @@ function App() {
                   <Route path="achievements" element={<AchievementsIndex />} />
                   <Route path="modules" element={<ModulePage />} />
                   <Route path="modules/:id" element={<ModuleDetails />} />
+                  <Route path="modules/:moduleId/tasks/create" element={<ModuleTaskCreate />} />
                   <Route path="/leaderboard" element={<LeaderboardPage />} />
                 </Route>
               </Routes>

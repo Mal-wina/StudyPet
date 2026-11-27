@@ -1,0 +1,77 @@
+
+/* admin task css */
+
+.admin-task-card{
+    width:500px;
+    max-width: 90%;
+    margin: 20px auto;
+    padding: 18px 20px;
+    background-color: #15172E;
+    border:1px solid #6A4779;
+    border-radius: 8px;
+    color:#F3E8D0;
+}
+
+.admin-task-card h1 {
+    color: #F1D79C;
+    margin-top: 0 0 15px 0;
+    font-size: 28px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.form-group label {
+    color: #F1D79C;
+    font-size: 15px;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 6px 8px;
+    border-radius: 5px;
+    border: 1px solid #6A4779;
+    color: #F3E8D0;
+    font-family: inherit;
+}
+
+.form-group select {
+    padding: 6px 8px;
+    border-radius: 5px;
+    border: 1px solid #6A4779;
+    color: #15172E;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    min-height: 45px;
+    resize: vertical;
+}
+
+.delete-question-preview {
+    background-color: #1D1B38;
+    border: 1px solid #6A4779;
+    border: 7px;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.delete-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.delete-actions form {
+    margin: 0;
+}
+
+.delete-button {
+    background-color: #6A2E3B;
+    border: 1px solid #9B4054;
+    color: #F3E8D0;
+}
