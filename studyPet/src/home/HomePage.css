@@ -142,10 +142,16 @@
     font-size:20px;
 }
 
+.available-coins {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    color: #D9C8A4;
+}
+
 .feed-cost {
     color:#E0A93B;
     font-size: 18px;
-    margin: 0 0 8px 0;
+    margin: 7px;
 }
 
 /* leaderboard on dashboard */
