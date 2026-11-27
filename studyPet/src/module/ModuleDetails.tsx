@@ -108,7 +108,7 @@ function ModuleDetails(){
     );
 }
 
-    const letters = ["A", "B", "C", "D"];
+    const letters = ["A. ", "B. ", "C. ", "D. "];
 
     return(
         <section className="module-details">
@@ -173,6 +173,8 @@ function ModuleDetails(){
                                 }
 
                             return(
+                            .sort((a, b) => a.sortOrder - b.sortOrder)
+                            .map((task) => (
                                 
                                 <div className={`task-card ${feedbackClass}`} key={task.id}>
                                     <h3>Question {task.sortOrder}</h3>
@@ -199,7 +201,7 @@ function ModuleDetails(){
                                                     />
 
                                                     <span className='option-letter'>
-                                                        {letters[index]}
+                                                        {letters[index] }
                                                     </span>
 
                                                     {option.text}

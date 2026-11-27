@@ -13,7 +13,7 @@
     margin-bottom: 24px;
 }
 
-.modules-page-header ::deep h1 {
+.modules-page-header  h1 {
     color: #D9C8A4;
     margin-bottom: 8px;
 }
@@ -191,7 +191,7 @@
     margin: 0;
 }
 
-.task-card-buttons ::deep .task-button {
+.task-card-buttons .task-button {
     display: inline-block;
     justify-content: center;
     align-items: center;
@@ -206,7 +206,7 @@
     white-space: nowrap;
 }
 
-.task-card-buttons ::deep .task-delete-button {
+.task-card-buttons .task-delete-button {
     background-color: #6A2E3B;
     border-color: #9B4054;
     color: #F3E8D0;
