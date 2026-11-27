@@ -1,38 +1,105 @@
 import './Module.css'
+import  React, { useEffect, useState} from "react";
+import { useNavigate, useParams } from 'react-router-dom';
+import { getModuleById, updateModule } from './ModuleService';
 
 function ModuleEdit(){
+    const { id } = useParams();
+    const navigate = useNavigate();
+
+    const [name, setName] = useState("");
+    const [description, setDescription] = useState("");
+    const [error, setError ] = useState<string | null>(null);
+
+    useEffect(() => {
+        const loadModule = async () => {
+            if(!id) return;
+
+            try {
+                const module = await getModuleById(Number(id));
+
+                setName(module.name);
+                setDescription(module.description ?? "");
+            } catch (error) {
+                console.error(error);
+                setError("Could not load module.");
+            }
+        };
+
+        loadModule();
+    }, [id]);
+    
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        if (!id) return;
+
+        if (!name.trim()) {
+            setError("Name is required.");
+            return;
+        }
+
+        try {
+            await updateModule(Number(id), {
+                name: name,
+                description: description || null
+            });
+
+            navigate(`/modles/${id}`);
+        } catch (error) {
+            console.error(error);
+            setError("Could not update the module.");
+        }
+    };
+
+
     return(
 
-<section className="admin-module">
-    <h1>Edit Module</h1>
+        <section className="admin-module">
+            <h1>Edit Module</h1>
 
-    <form asp-action="Edit" method="post" className="admin-module-form">
-        <div asp-validation-summary="ModelOnly" className="text-danger"></div>
+            <form onSubmit={handleSubmit} className="admin-module-form">
 
-        <input type="hidden" asp-for="Id" />
-        
-        <div>
-            <label asp-for="Name"></label>
-            <input asp-for="Name" />
+                {error && (
+                    <div className="text-danger">{error}</div>
+                )}
 
-            <span asp-validation-for="Name"></span>
-        </div>
+                <div>
+                    <label htmlFor="module-name">
+                        Name
+                    </label>
 
-        <div className="admin-buttons">
-            <button type="submit" className="all-buttons">
-                Save Changes
-            </button>
+                    <input id="module-name" type="text" value={name} 
+                            onChange={(e => setName(e.target.validationMessage))}
+                    />
+                </div>
 
-            <a asp-controller="Module" asp-action="Details" asp-route-id="@Model.Id" className="all-buttons">
-                Cancel
-            </a>
-        </div>
-    </form>
-</section>
+                <div>
+                    <label htmlFor="module-description">
+                        Description
+                    </label>
+
+                    <textarea id="module-description" value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                    />
+                </div>
+
+                <div className="admin-buttons">
+                    <button type="submit" className="all-buttons">
+                        Save Changes
+                    </button>
+
+                    <button type="button" className="all-buttons"
+                            onClick={() => navigate(`/modules/${id}`)}>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </section>
 
 
 
-    )
-};
+    );
+}
 
 export default ModuleEdit;

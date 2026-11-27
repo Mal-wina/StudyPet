@@ -19,6 +19,6 @@ public class DashboardDto
     public int CompletedModules { get; set; } 
     public int TotalModules { get; set; } 
 
-    public List<AchievementDto> UnlockedAchievements { get; set; } = [];
+    public List<AchievementsDto> UnlockedAchievements { get; set; } = [];
     public List<UserQuestDto> UserQuests { get; set; } = [];
 }

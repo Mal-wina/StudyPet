@@ -52,7 +52,7 @@ public class AchievementsController : ControllerBase
             unlockedIds = new List<int>();
         }
 
-        var achievements = allAchievements.Select(a => new AchievementDto
+        var achievements = allAchievements.Select(a => new AchievementsDto
         {
             Id = a.Id,
             Name = a.Name,

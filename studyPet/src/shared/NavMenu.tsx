@@ -1,22 +1,31 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useAuth } from "../auth/AuthContext"
 import "./NavMenu.css";
+
 
 interface NavMenuProps {
     nickname: string;
     profilePicture: string;
     streak: number;
-    onLogout: () => void;
 }
 
 function NavMenu({
     nickname, 
     profilePicture,
-    streak, 
-    onLogout
+    streak
 }: NavMenuProps) {
-
+    
+    const { logout } = useAuth();
+    const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
+
+    
+
+    const handleLogout = () => {
+        logout(),
+        navigate('/login');
+    }
 
     return (
         <>
@@ -67,6 +76,12 @@ function NavMenu({
                             <i className="bi bi-award-fill"></i>
                             <span>Achievements</span>
                         </NavLink>
+                        
+                        <NavLink to="/modules" className="sidebar-link">
+                            <i className="bi bi-book-fill"></i>
+                            <span>Modules</span>
+                        </NavLink>
+                        
 
                          <div className="streak-card">
                             <h3>Study Streak</h3>
@@ -76,7 +91,7 @@ function NavMenu({
                             </div>
                         </div>
                     
-                            <button type="button" className="logout-button">
+                            <button type="button" className="logout-button" onClick={handleLogout}>
                                 <i className="bi bi-box-arrow-right"></i>
                                 <span>Logout</span>
                             </button>

@@ -1,12 +1,20 @@
 import type { CreatePetDto, PetDto, UpdatePetDto } from "../types/pet";
 import { API_URL, getAuthHeaders, handleResponse } from "../shared/apiHelpers";
+import { PetType } from '../types/pet';
 
 
-export async function getCurrentPet(): Promise<PetDto> {
+export function petTypeName(value: PetType): string{
+    return Object.keys(PetType).find(
+        (key) => PetType[key as keyof typeof PetType] === value
+    ) ?? 'Unknown';
+}
+
+export async function getCurrentPet(): Promise<PetDto | null> {
     const response = await fetch(`${API_URL}/api/pet/current`,{
         method: 'GET', //Get by default, putting it here to get used to the syntax
         headers: getAuthHeaders(),
     });
+    if (response.status === 404) return null;
     return handleResponse<PetDto>(response);
 }
 
