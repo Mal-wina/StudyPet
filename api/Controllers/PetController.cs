@@ -19,20 +19,23 @@ public class PetController : ControllerBase
     private readonly UserManager<User> _userManager;
 
     private readonly IPetRepository _petRepository;
-    private readonly QuestService _questservice;
+    private readonly QuestService _questService;
+    private readonly AchievementService _achievementService;
 
     public PetController(
-        IUserRepository userRepository, 
-        UserManager<User> userManager, 
-        QuestService questService, 
-        ILogger<PetController> logger, 
-        IPetRepository petRepository)
+        IUserRepository userRepository,
+        UserManager<User> userManager,
+        QuestService questService,
+        ILogger<PetController> logger,
+        IPetRepository petRepository,
+        AchievementService achievementService)
     {
         _userRepository = userRepository;
         _logger = logger;
         _userManager = userManager;
         _petRepository = petRepository;
-        _questservice = questService;
+        _questService = questService;
+        _achievementService = achievementService;
     }
 
     [HttpGet("current")]
@@ -107,7 +110,7 @@ public class PetController : ControllerBase
             _logger.LogError(
                 "[PetController] User not found with userId {UserId}", userId
             );
-            
+
             return NotFound("User not found.");
         }
 
@@ -115,13 +118,13 @@ public class PetController : ControllerBase
         {
             Name = petDto.Name,
             PetType = petDto.PetType,
-            WeightGrams = 5, 
+            WeightGrams = 5,
             UserId = userId,
         };
 
         var created = await _petRepository.CreateAsync(pet);
 
-        if(!created)
+        if (!created)
         {
             _logger.LogWarning(
                 "[PetController] Failed to create pet for user {UserId}", userId
@@ -133,7 +136,7 @@ public class PetController : ControllerBase
         _logger.LogInformation(
             "[PetController] Pet created with id {PetId}", pet.Id
         );
-            
+
         var createdPetDto = new PetDto
         {
             Id = pet.Id,
@@ -142,11 +145,11 @@ public class PetController : ControllerBase
             WeightGrams = pet.WeightGrams
         };
 
-            return CreatedAtAction(
-            nameof(GetPet), 
-            new { id = pet.Id },
-            createdPetDto
-            );
+        return CreatedAtAction(
+        nameof(GetPet),
+        new { id = pet.Id },
+        createdPetDto
+        );
     }
 
     [HttpPut("update/{id}")]
@@ -160,7 +163,7 @@ public class PetController : ControllerBase
 
         var existingPet = await _petRepository.GetPetByIdAsync(id);
 
-        if(existingPet == null)
+        if (existingPet == null)
         {
             _logger.LogInformation(
                 "[PetController] Pet not found with id {PetId}", id
@@ -181,7 +184,7 @@ public class PetController : ControllerBase
 
         var updated = await _petRepository.UpdateAsync(existingPet);
 
-        if(!updated)
+        if (!updated)
         {
             _logger.LogWarning(
                 "[PetController] Pet update failed for pet {PetId}", id
@@ -226,7 +229,7 @@ public class PetController : ControllerBase
 
         var deleted = await _petRepository.DeleteAsync(id);
 
-        if(!deleted)
+        if (!deleted)
         {
             _logger.LogError(
                 "[PetController] Could not delete pet {PetId}", id
@@ -284,8 +287,10 @@ public class PetController : ControllerBase
                 });
 
             case FeedPetResult.Success:
-                await _questservice.RecordProgress(userId, QuestType.FeedCount, 1);
-                await _questservice.RecordProgress(userId, QuestType.CoinsSpent, 10);
+                await _questService.RecordProgress(userId, QuestType.FeedCount, 1);
+                await _questService.RecordProgress(userId, QuestType.CoinsSpent, 10);
+                await _achievementService.CheckAchievementsAsync(userId, AchievementType.FeedCount);
+                await _achievementService.CheckAchievementsAsync(userId, AchievementType.PetWeight);
                 return Ok(new
                 {
                     message = "Pet fed successfully."
@@ -293,6 +298,6 @@ public class PetController : ControllerBase
 
             default:
                 return BadRequest();
-        } 
+        }
     }
 }

@@ -151,6 +151,8 @@ public class QuizService
         await _achievementService.CheckAchievementsAsync(userId, AchievementType.TasksCompleted);
         await _achievementService.CheckAchievementsAsync(userId, AchievementType.FirstTryCorrect);
         await _achievementService.CheckAchievementsAsync(userId, AchievementType.ModulesCompleted);
+        await _achievementService.CheckAchievementsAsync(userId, AchievementType.StreakDays);
+
 
         var user = await _userRepository.GetUserByIdAsync(userId);
         result.Wallet = user?.Wallet ?? 0;
