@@ -155,6 +155,8 @@ function ModuleDetails(){
                     <form onSubmit={handleSubmit}>
 
                     <div className='task-list'>
+                
+                {/* section with feedback class for submitted answers */}
 
                         {module.tasks
                             .slice()
@@ -173,8 +175,6 @@ function ModuleDetails(){
                                 }
 
                             return(
-                            .sort((a, b) => a.sortOrder - b.sortOrder)
-                            .map((task) => (
                                 
                                 <div className={`task-card ${feedbackClass}`} key={task.id}>
                                     <h3>Question {task.sortOrder}</h3>
