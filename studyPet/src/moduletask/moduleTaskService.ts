@@ -16,7 +16,7 @@ export async function submitAnswer(answer: submitAnswersDto): Promise<submitResu
 }
 
 export async function createModuleTask(dto: moduleTaskAdminDto): Promise<moduleTaskAdminDto> {
-    const response = await fetch(`${API_URL}/api/moduletask/create`,{
+    const response = await fetch(`${API_URL}/api/moduletask`,{
         method: 'POST',
         headers: getAuthHeaders(),
         body: JSON.stringify(dto)
@@ -55,7 +55,7 @@ export async function deleteTask(id: number): Promise<void> {
         headers: getAuthHeaders()
     });
     if (!response.ok) {
-    throw new Error(`getTask failed: ${response.status}`);
+    throw new Error(`deleteTask failed: ${response.status}`);
     }
 }
 
