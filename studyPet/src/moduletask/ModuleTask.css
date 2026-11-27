@@ -1,0 +1,49 @@
+.admin-task-card {
+    width: 500px;
+    max-width: 90%;
+    margin: 20px auto;
+    padding: 18px 20px;
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 8px;
+    color: #F3E8D0;
+}
+
+.admin-task-card h1 {
+    color: #F1D79C;
+    margin: 0 0 15px 0;
+    font-size: 28px;
+}
+
+.admin-task-card .form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.admin-task-card .form-group label {
+    color: #F1D79C;
+    font-size: 15px;
+}
+
+.admin-task-card .form-group input,
+.admin-task-card .form-group textarea,
+.admin-task-card .form-group select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    border-radius: 5px;
+    border: 1px solid #6A4779;
+    background-color: #FFFFFF;
+    color: #15172E;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.admin-task-card .form-group textarea {
+    min-height: 45px;
+    resize: vertical;
+}
