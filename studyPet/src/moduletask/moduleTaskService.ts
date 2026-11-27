@@ -1,4 +1,4 @@
-import type { moduleTaskDto, submitAnswersDto, submitResultDto, moduleTaskAdminDto, difficultyDto } from "../types/moduleTask";
+import type { submitAnswersDto, submitResultDto, moduleTaskAdminDto, difficultyDto } from "../types/moduleTask";
 import { API_URL, getAuthHeaders } from "../shared/apiHelpers";
 
 
@@ -27,7 +27,7 @@ export async function createModuleTask(dto: moduleTaskAdminDto): Promise<moduleT
     return response.json();
 }
 
-export async function getTask(id: number): Promise<moduleTaskDto> {
+export async function getTask(id: number): Promise<moduleTaskAdminDto> {
     const response = await fetch(`${API_URL}/api/moduletask/${id}`,{
         headers: getAuthHeaders()
     });

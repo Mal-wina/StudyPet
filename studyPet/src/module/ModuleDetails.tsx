@@ -4,10 +4,13 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { deleteModule, getModuleById } from './ModuleService';
 import { deleteTask, submitAnswer } from '../moduletask/moduleTaskService';
 import type { ModuleDetailDto } from '../types/module';
+import { useAuth } from '../auth/AuthContext';
 
 function ModuleDetails(){
     const { id } = useParams();
     const navigate = useNavigate();
+    const { user } = useAuth();
+    const isAdmin = user?.role === 'Admin';
 
     const [module, setModule] = useState<ModuleDetailDto | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -146,6 +149,7 @@ function ModuleDetails(){
                 {module.description && (
                     <p>{module.description}</p>
                 )}
+                {isAdmin && (
                 <div className="admin-options">
 
                     <Link to={`/modules/${module.id}/edit`}
@@ -161,6 +165,7 @@ function ModuleDetails(){
                             Delete Module
                         </button>
                 </div>
+                )}
             </div>
 
             {/* section with questions in each module */}
@@ -252,7 +257,7 @@ function ModuleDetails(){
                                     )}
 
                                     
-
+                                  {isAdmin && (    
                                     <div className='task-card-buttons'>
 
                                         <Link to={`/moduletasks/${task.id}/edit`}
@@ -266,17 +271,19 @@ function ModuleDetails(){
                                         </button>
 
                                     </div>
+                                  )}
                                 </div>
                             );
                         })}
                     </div>
 
+              {!isAdmin && (      
                 <div className='submit-quiz'>
                     <button className='all-buttons' type="submit">
                         Submit Answers
                     </button>
-            </div>
-
+                </div>
+              )}
         </form>
         )}
 
