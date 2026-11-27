@@ -1,264 +1,231 @@
-import './HomePage.css'
-import { useAuth } from '../auth/AuthContext'; //will need later
+import './HomePage.css';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { claimQuest, getDailyQuests } from './HomeService';
+import { getAchievements } from '../achievements/AchievementService';
+import { getLeaderboard } from '../leaderboard/LeaderboardService';
+import { getAllModules } from '../module/ModuleService';
+import { feedPet } from '../pet/PetService';
+import { getPlayer } from '../profile/ProfileService';
+import type { AchievementDto } from '../types/achievement';
+import type { UserQuestDto } from '../types/dashboard';
+import type { leaderboardEntryDto } from '../types/leaderboard';
+import type { ModuleDto } from '../types/module';
+import type { PlayerDto } from '../types/player';
 
 function HomePage(){
-    const modules = [1,2,3,4,5,6,7,8,9]
-    const leaders = [{rank: 1, petName: "Kevin", weight: 500}, 
-        {rank: 2, petName: "Stuart", weight: 450}, 
-        {rank: 3, petName: "Bob", weight: 449},
-        {rank: 4, petName: "Otto", weight: 430},
-        {rank: 5, petName: "Mel", weight: 400}]
-    //const {user, token, login, logout, isLoading } = useAuth(); //will need these later
+    const [player, setPlayer] = useState<PlayerDto | null>(null);
+    const [modules, setModules] = useState<ModuleDto[]>([]);
+    const [leaders, setLeaders] = useState<leaderboardEntryDto[]>([]);
+    const [achievements, setAchievements] = useState<AchievementDto[]>([]);
+    const [quests, setQuests] = useState<UserQuestDto[]>([]);
+    const [error, setError] = useState<string | null>(null);
+    const [feedError, setFeedError] = useState<string | null>(null);
+    const [claimError, setClaimError] = useState<string | null>(null);
+    const [isFeeding, setIsFeeding] = useState(false);
+    const [isClaiming, setIsClaiming] = useState(false);
+    const [reload, setReload] = useState(0);
 
-return(
-    <section className="dashboard">
-        <section className="module-journey">
-            <div className="module-header">
-                <h2>Module Journey</h2>
-            </div>
+    useEffect(() => {
+        let cancelled = false;
 
-            <div className="modules">
-                {modules.map((index) => (
-                    <a key={index} href={`/modules/${index}`} className="module-card">
-                    <span className="module-number">{index}</span>
-                    <i className="bi bi-code-slash"></i>
-                    <p>Module</p>
-                </a>
-                ))}
+        const loadDashboard = async () => {
+            try {
+                const playerData = await getPlayer();
+                const moduleData = await getAllModules();
+                const leaderboardData = await getLeaderboard();
+                const achievementData = await getAchievements();
 
-                {/*@{
-                    int moduleNumber = 1;
-                }
+                // stops the first of React's two development runs from also requesting quests
+                if (cancelled) return;
+                const questData = await getDailyQuests();
 
-                @foreach (var module in Model.Modules)
-                {
-                    <a asp-controller="Module" asp-action="Details" asp-route-id="@module.Id" className="module-card">
-                
-
-                        <span className="module-number">@moduleNumber</span>
-                        <i className="bi bi-code-slash"></i>
-                        <p>Module</p>
-                    </a>
-
-                    moduleNumber++;
-                } */}
-            
-            </div>
-
-            <div className="module-picture">
-                <img src="/images/module-wolf.png" alt="Picture of wolf and a castle" />
-            </div>
-        </section>
-
-        <section className="dashboard-top-row">
-                <section className="pet-main-page">
-
-                <img src="/images/Wolf.png" className="pet-image"alt="Students Pet" />
-                    <h2>Terry the Fox</h2>
-                    <p className="pet-weight">Weight: 10.0 kg</p>
-                    <p className="feed-cost">
-                    <i className="bi bi-coin"></i>
-                        Costs 10 coins
-                    </p>
-                    <button type="submit" className="all-buttons">
-                        Feed Terry
-                    </button>
-                    
-                {/*
-                @if (TempData["FeedError"] is string feedError)
-                {
-                    <p role="alert">@feedError</p>
-                }
-
-                @if (Model.CurrentPet != null)
-                {
-                    <img src="/images/@(Model.CurrentPet.PetType).png" className="pet-image"alt="Students Pet" />
-                    <h2>@Model.CurrentPet.Name the @Model.CurrentPet.PetType</h2>
-                    <p className="pet-weight">Weight: @((Model.CurrentPet.WeightGrams / 1000.0).ToString("F1")) kg</p>
-                    <p className="feed-cost">
-                    <i className="bi bi-coin"></i>
-                        Costs 10 coins
-                    </p>
-                    <form asp-controller="Pet"
-                        asp-action="FeedPet"
-                        asp-route-petId="@Model.CurrentPet.Id"
-                        method="post">
-                        <button type="submit" className="all-buttons">
-                            Feed @Model.CurrentPet.Name
-                        </button>
-                    </form>
-                }
-                else
-                {
-                    <h2>You don't have a pet yet!</h2>
-                    <a asp-controller="Pet"
-                    asp-action="Create"
-                    className="all-buttons">
-                    Create Pet</a>
-                } */}
-            </section> 
-            <section className="leaderboard-dashboard">
-                <h2>Leaderboard</h2>
-
-                {leaders.map((leader) => (
-                    <div className="leaderboard-row">
-                        <span className="rank">{leader.rank}</span>
-                        <span className="pet-name">{leader.petName}</span>
-                        <span className="pet-weight-rank">{leader.weight} kg</span>
-                    </div>
-                ))}
-                
-                
-                {/*
-                @{
-                    int rank = 1;
-                }
-
-                @foreach (var pet in Model.TopPets)
-                {
-                    <div className="leaderboard-row">
-                        <span className="rank">@rank.</span>
-                        <span className="pet-name">@pet.Name</span>
-                        <span className="pet-weight-rank">@((pet.WeightGrams / 1000.0).ToString("F1")) kg</span>
-                    </div> 
-                rank++;
-            } */}
-                <a asp-controller="Leaderboard" asp-action="Index" className="all-buttons">View more...</a>
-            </section>    
-        </section>
-        <section className="dashboard-bottom-row">
-            
-            <section className="daily-quests-dashboard">
-                <h2>Daily Quests</h2>
-                <div className="quest-item">
-                <img src="images/quest-1.webp" className="quest-picture" alt="quest-picture"/>
-                    <div className="quest-info">
-                        <p className="quest-title">First steps!</p>
-                        <p>Took your first steps!</p>
-                        <p className="quest-progress">1 / 5 done</p>
-                    </div>
-                    <span className="quest-reward">+10
-                        <i className="bi bi-coin"></i>
-                    </span>
-                </div>
-                <div className="quest-item">
-                <img src="images/quest-2.webp" className="quest-picture" alt="quest-picture"/>
-                    <div className="quest-info">
-                        <p className="quest-title">Last steps!</p>
-                        <p>Kill your pet</p>
-                        <p className="quest-progress">Do it</p>
-                    </div>
-                    <span className="quest-reward">+5000
-                        <i className="bi bi-coin"></i>
-                    </span>
-                </div>
-            
-            
-            
-            {/*
-            @foreach (var uq in Model.UserQuests)
-            {
-                var quest = uq.DailyQuest.Quest;
-                var dq = uq.DailyQuest;
-                <div className="quest-item">
-                <img src="@quest.IconUrl" className="quest-picture" alt="quest-picture"/>
-                    @if (uq.CompletedAt == null)
-                    {
-                    <div className="quest-info">
-                        <p className="quest-title">@quest.Name</p>
-                        <p>@quest.Description</p>
-                        <p className="quest-progress">@uq.Progress / @quest.TargetValue done</p>
-                    </div>
-                    <span className="quest-reward">+@uq.DailyQuest.Quest.CoinsGranted
-                        <i className="bi bi-coin"></i>
-                    </span>
-                    }
-                    else if (uq.CompletedAt != null && uq.ClaimedAt == null)
-                    {
-                    <div className="quest-info">
-                        <p className="quest-title">@quest.Name</p>
-                        <p>@quest.Description</p>
-                        <p className="quest-progress">Completed!</p>
-                    </div>
-                    <form asp-controller="Home" asp-action="ClaimQuest" method="post">
-                    <input type="hidden" name="userQuestId" value="@uq.Id" />
-                    <button type="submit" className="quest-reward">Claim @uq.DailyQuest.Quest.CoinsGranted coins
-                        <i className="bi bi-coin"></i>
-                    </button>
-                    </form>
-                    }
-                    else
-                    {
-                        <div className="quest-info">
-                        <p className="quest-title">@quest.Name</p>
-                        <p>@quest.Description</p>
-                        <p className="quest-reward">Earned @uq.DailyQuest.Quest.CoinsGranted coins!</p>
-                        </div>
-                    }
-                    
-                </div>
+                setPlayer(playerData);
+                setModules(moduleData);
+                setLeaders(leaderboardData.entries.slice(0, 4));
+                setAchievements(achievementData.filter(a => a.isUnlocked).slice(0, 2));
+                setQuests(questData);
+            } catch (error) {
+                console.error(error);
+                setError('Could not load the dashboard.');
             }
-                */}
+        };
+
+        loadDashboard();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [reload]);
+
+    const handleFeed = async (petId: number) => {
+        setFeedError(null);
+        setIsFeeding(true);
+        try {
+            await feedPet(petId);
+            setReload(count => count + 1);
+        } catch (err) {
+            setFeedError(err instanceof Error ? err.message : 'Something went wrong.');
+        } finally {
+            setIsFeeding(false);
+        }
+    };
+
+    const handleClaim = async (userQuestId: number) => {
+        setClaimError(null);
+        setIsClaiming(true);
+        try {
+            await claimQuest(userQuestId);
+            setReload(count => count + 1);
+        } catch (err) {
+            setClaimError(err instanceof Error ? err.message : 'Something went wrong.');
+        } finally {
+            setIsClaiming(false);
+        }
+    };
+
+    if (!player) {
+        if (error) return <p className="text-danger">{error}</p>;
+        return <p>Loading...</p>;
+    }
+
+    const { pet, wallet, completedModules, totalModules } = player;
+    const progressPercent = totalModules > 0 ? (completedModules / totalModules) * 100 : 0;
+
+    return (
+        <section className="dashboard">
+            {error && <p className="text-danger">{error}</p>}
+
+            <section className="module-journey">
+                <div className="module-header">
+                    <h2>Module Journey</h2>
+                </div>
+
+                <div className="modules">
+                    {modules.map((module, index) => (
+                        <Link key={module.id} to={`/modules/${module.id}`} className="module-card">
+                            <span className="module-number">{index + 1}</span>
+                            <i className="bi bi-code-slash"></i>
+                            <p>Module</p>
+                        </Link>
+                    ))}
+                </div>
+
+                <div className="module-picture">
+                    <img src="/images/module-wolf.png" alt="Picture of wolf and a castle" />
+                </div>
             </section>
-            
-            <section className="progress-dashboard">
-            <h2>Progress in Your Journey</h2>
 
-                    <img src="/images/progress-books.webp" className="progress-picture" alt="A picture of books" />
+            <section className="dashboard-top-row">
+                <section className="pet-main-page">
+                    {pet ? (
+                        <>
+                            <img src={`/images/${pet.petType}.png`} className="pet-image" alt={pet.petType} />
+                            <h2>{pet.name} the {pet.petType}</h2>
+                            <p className="pet-weight">Weight: {(pet.weightGrams / 1000.0).toFixed(1)} kg</p>
+                            <p className="available-coins">
+                                <i className="bi bi-wallet2"></i> {wallet} coins
+                            </p>
+                            {feedError && <p role="alert">{feedError}</p>}
+                            <button type="button" className="all-buttons"
+                                onClick={() => handleFeed(pet.id)} disabled={isFeeding}>
+                                Feed {pet.name}
+                            </button>
+                            <p className="feed-cost">
+                                <i className="bi bi-coin"></i> Costs 10 coins
+                            </p>
+                        </>
+                    ) : (
+                        <>
+                            <h2>You don't have a pet yet!</h2>
+                            <Link to="/pet/create" className="all-buttons">Create Pet</Link>
+                        </>
+                    )}
+                </section>
 
-                    <p> 4/12 modules completed</p>
-                    {/*
-                    @{
-                        double progressPercent = 0;
-                        if (Model.TotalModules > 0)
-                        {
-                            progressPercent = (double)Model.CompletedModules / Model.TotalModules * 100;
-                        }
-                    } */}
-                    <div className="player-progress">
-                        <div className="progress-bar" style={{ width: '33%' }}>
+                <section className="leaderboard-dashboard">
+                    <h2>Leaderboard</h2>
+                    {leaders.map(entry => (
+                        <div key={entry.rank} className="leaderboard-row">
+                            <span className="rank">{entry.rank}.</span>
+                            <span className="pet-name">
+                                {entry.petName} <small>({entry.ownerNickname})</small>
+                            </span>
+                            <span className="pet-weight-rank">{(entry.weightGrams / 1000.0).toFixed(1)} kg</span>
                         </div>
+                    ))}
+                    <Link to="/leaderboard" className="all-buttons">View more...</Link>
+                </section>
+            </section>
+
+            <section className="dashboard-bottom-row">
+                <section className="daily-quests-dashboard">
+                    <h2>Daily Quests</h2>
+                    {claimError && <p role="alert">{claimError}</p>}
+                    {quests.length === 0 && <p>No quests today</p>}
+
+                    {quests.map(quest => (
+                        <div key={quest.id} className="quest-item">
+                            <img src={quest.iconUrl} className="quest-picture" alt="quest-picture" />
+                            <div className="quest-info">
+                                <p className="quest-title">{quest.name}</p>
+                                <p>{quest.description}</p>
+                                {!quest.completedAt && (
+                                    <p className="quest-progress">{quest.progress} / {quest.targetValue} done</p>
+                                )}
+                                {quest.completedAt && !quest.claimedAt && (
+                                    <p className="quest-progress">Completed!</p>
+                                )}
+                                {quest.claimedAt && (
+                                    <p className="quest-reward">Earned {quest.cointsGranted} coins!</p>
+                                )}
+                            </div>
+                            {!quest.completedAt && (
+                                <span className="quest-reward">
+                                    +{quest.cointsGranted} <i className="bi bi-coin"></i>
+                                </span>
+                            )}
+                            {quest.completedAt && !quest.claimedAt && (
+                                <button type="button" className="quest-reward"
+                                    onClick={() => handleClaim(quest.id)} disabled={isClaiming}>
+                                    Claim {quest.cointsGranted} coins <i className="bi bi-coin"></i>
+                                </button>
+                            )}
+                        </div>
+                    ))}
+                </section>
+
+                <section className="progress-dashboard">
+                    <h2>Progress in Your Journey</h2>
+                    <img src="/images/progress-books.webp" className="progress-picture" alt="A picture of books" />
+                    <p>{completedModules}/{totalModules} Modules Completed</p>
+                    <div className="player-progress">
+                        <div className="progress-bar" style={{ width: `${progressPercent}%` }}></div>
                     </div>
                 </section>
-            <section className="achievements-dashboard">
-                <h2>Achievements</h2>
-                <div className="achievement-list">
-                    <div className="achievement-card">
-                        <img src="/images/achievement-1.webp"
-                        className="achievement-image"
-                        alt="Achievement picture" />
 
-                        <h3>First Steps</h3>
+                <section className="achievements-dashboard">
+                    <h2>Achievements</h2>
+                    {achievements.length > 0 ? (
+                        <div className="achievement-list">
+                            {achievements.map(achievement => (
+                                <div key={achievement.id} className="achievement-card">
+                                    <img src={achievement.imgUrl} className="achievement-image"
+                                        alt={achievement.name} />
+                                    <h3>{achievement.name}</h3>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <p>No achievements yet</p>
+                    )}
+                    <div className="achievement-button">
+                        <Link to="/achievements" className="all-buttons">View more...</Link>
                     </div>
-
-                    <div className="achievement-card">
-                        <img src="/images/achievement-2.webp"
-                        className="achievement-image"
-                        alt="Achievement picture" />
-
-                        <h3>Study Master</h3>
-                    </div>
-
-                    <div className="achievement-card">
-                        <img src="/images/achievement-3.webp"
-                        className="achievement-image"
-                        alt="Achievement picture" />
-
-                        <h3>Dedicated Learner</h3>
-                    </div>
-                </div>
-
-                <div className="achievement-button">
-                    <a asp-controller="Achievements"
-                    asp-action="Index"
-                    className="all-buttons">
-                    View more...</a>
-                </div>
-            </section>    
+                </section>
+            </section>
         </section>
-    </section>
-    )
-
-};
+    );
+}
 
 export default HomePage;

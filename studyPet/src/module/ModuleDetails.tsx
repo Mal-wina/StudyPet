@@ -2,6 +2,7 @@ import './Module.css'
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { deleteModule, getModuleById } from './ModuleService';
+import { submitAnswer } from '../moduletask/moduleTaskService';
 import type { ModuleDetailDto } from '../types/module';
 
 function ModuleDetails(){
@@ -10,6 +11,13 @@ function ModuleDetails(){
 
     const [module, setModule] = useState<ModuleDetailDto | null>(null);
     const [error, setError] = useState<string | null>(null);
+
+    const [answers, setAnswers] =
+            useState<Record<number, number>>({});
+
+    const [feedback, setFeedback] = 
+            useState<Record<number, boolean>>({});
+
 
     useEffect(() => {
         const loadModule = async () => {
@@ -45,13 +53,60 @@ function ModuleDetails(){
         }
     };
 
-    if (error) {
-        return <p className="text-danger">{error}</p>
+    const handleSubmit = async (
+        e: React.FormEvent<HTMLFormElement>
+    ) => {
+        e.preventDefault();
+
+        if (!module) return;
+
+        const submittedAnswers = Object.entries(answers).map(
+            ([taskId, optionId]) => ({
+                taskId: Number(taskId),
+                optionId: optionId
+            })
+        );
+
+        if (submittedAnswers.length === 0) {
+            setError("Select an answer first.");
+            return;
+        }
+        
+        try {
+            const result = await submitAnswer({
+                moduleId: module.id,
+                answers: submittedAnswers
+            });
+
+            const newFeedback: Record<number, boolean> = {};
+
+            result.results.forEach(result => {
+                newFeedback[result.taskId] = result.isCorrect;
+            });
+
+            setFeedback(newFeedback);
+            setError(null);
+        } catch (error) {
+            console.error(error);
+            setError("Could not submit answers");
+        }
+    };
+
+    if (error && !module) {
+        return(
+        <div className='module-message'>
+         <p className="text-danger">{error}</p>
+        </div>
+        );
     }
 
     if (!module) {
-        return <p>Loading module...</p>
-    }
+        return (
+        <div className='module-message'>
+        <p>Loading module...</p>
+    </div>
+    );
+}
 
     const letters = ["A", "B", "C", "D"];
 
@@ -88,17 +143,38 @@ function ModuleDetails(){
                 <div className="task-title">
                     <h2>Questions</h2>
                 </div>
+                
+                {error && (
+                    <p className='text-danger'>{error}</p>
+                )}
 
-                {module.allTasks.length === 0 ? (
+                {module.tasks.length === 0 ? (
                     <p>This module has no tasks yet.</p>    
                 ) : (
+
+                    <form onSubmit={handleSubmit}>
+
                     <div className='task-list'>
 
-                        {module.allTasks
-                            .sort((a, b) => a.sortOrder - b.sortOrder)
-                            .map((task) => (
+                        {module.tasks
+                            .slice()
+                            .sort(
+                                (a,b) => a.sortOrder - b.sortOrder)
+                            .map((task) => {
+
+                                let feedbackClass= "";
+
+                                if(feedback[task.id] === true) {
+                                    feedbackClass = "question-correct";
+                                }
+
+                                if(feedback[task.id] === false) {
+                                    feedbackClass = "question-incorrect";
+                                }
+
+                            return(
                                 
-                                <div className='task-card' key={task.id}>
+                                <div className={`task-card ${feedbackClass}`} key={task.id}>
                                     <h3>Question {task.sortOrder}</h3>
 
                                     <p className='task-question'>
@@ -106,13 +182,21 @@ function ModuleDetails(){
                                     </p>
 
                                     <div className='task-options'>
+
                                         {task.options.map((option, index) => (
+
                                             <label className='task-option'
                                                 key={option.id}>
 
                                                     <input type="radio"
                                                         name={`answer-${task.id}`}
-                                                        value={option.id} />
+                                                        value={option.id}
+                                                        checked={answers[task.id] === option.id}
+                                                        onChange={() => setAnswers({
+                                                                ...answers, [task.id]: option.id
+                                                        })
+                                                    }
+                                                    />
 
                                                     <span className='option-letter'>
                                                         {letters[index]}
@@ -122,6 +206,14 @@ function ModuleDetails(){
                                                 </label>
                                         ))}
                                     </div>
+
+                                    {feedback[task.id] !== undefined && (
+                                        <p className='answer-feedback'>
+                                            {feedback[task.id] ? "Correct Answer!" : "Incorrect answer."}
+                                        </p>
+                                    )}
+
+                                    
 
                                     <div className='task-card-buttons'>
                                         <Link to={`/moduletasks/${task.id}/edit`}
@@ -133,15 +225,24 @@ function ModuleDetails(){
                                             className='task-button task-delete-button'>
                                                 Delete
                                         </Link>
+
                                     </div>
                                 </div>
-                            ))}
-                        </div>
-                )}
-
+                            );
+                        })}
+                    </div>
+                <div className='submit-quiz'>
+                    <button className='all-buttons' type="submit">
+                        Submit Answers
+                    </button>
             </div>
 
-        </section>
+        </form>
+        )}
+
+        </div>
+
+    </section>
 
     );
 }
