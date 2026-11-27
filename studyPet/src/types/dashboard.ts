@@ -5,7 +5,7 @@ export interface UserQuestDto {
     iconUrl: string;
     progress: number;
     targetValue: number;
-    cointsGranted: number; // spelled this way in the API
+    coinsGranted: number; 
     completedAt: string | null;
     claimedAt: string | null;
 }

@@ -8,7 +8,7 @@ public class UserQuestDto
     public string IconUrl { get; set; } = "";
     public int Progress { get; set; }
     public int TargetValue { get; set; }
-    public int CointsGranted { get; set; }
+    public int CoinsGranted { get; set; }
     public DateTime? CompletedAt { get; set; }
     public DateTime? ClaimedAt { get; set; }
 }
