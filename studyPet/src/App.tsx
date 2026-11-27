@@ -16,6 +16,9 @@ import Login from './auth/Login';
 import Register from './auth/Register';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ProtectedRoute from './auth/ProtectedRoute';
+import ModuleCreate from './module/ModuleCreate';
+import ModuleEdit from './module/ModuleEdit';
+import AdminRoute from './auth/AdminRoute';
 
 
 const queryClient = new QueryClient();
@@ -48,6 +51,10 @@ function App() {
                   <Route path="achievements" element={<AchievementsIndex />} />
                   <Route path="modules" element={<ModulePage />} />
                   <Route path="modules/:id" element={<ModuleDetails />} />
+                  <Route element={<AdminRoute />}>
+                  <Route path="modules/create" element={<ModuleCreate />} />
+                  <Route path="modules/:id/edit" element={<ModuleEdit />} />
+                  </Route>
                   <Route path="/leaderboard" element={<LeaderboardPage />} />
                 </Route>
               </Routes>
