@@ -2,6 +2,9 @@ import { BrowserRouter as Router, Routes, Route} from 'react-router-dom'
 import HomePage from './home/HomePage'
 import './App.css'
 import NavMenu from './shared/NavMenu'
+import { useEffect, useState } from 'react';
+import { getPlayer } from './profile/ProfileService';
+import type { PlayerDto } from './types/player';
 import LeaderboardPage from './leaderboard/LeaderboardPage';
 import Pet from './pet/Pet';
 import PetCreate from './pet/PetCreate';
@@ -27,16 +30,35 @@ const queryClient = new QueryClient();
 
 
 function App() {
+
+  const [player, setPlayer] = useState<PlayerDto | null>(null);
+
+  useEffect(() => {
+    const LoadPlayer = async () => {
+      try {
+        const data = await getPlayer();
+        setPlayer(data);
+      } catch (error) {
+        console.error("Could not load player:", error);
+      }
+  };
+
+  LoadPlayer();
+}, []);
+
+
   return (
     <QueryClientProvider client={queryClient}>
       <Router>
         <div className="app-layout">
+          {player && (
           <NavMenu
-            nickname="Test User"
-            profilePicture="profile-picture-1.webp"
-            streak={1}
+            nickname={player.nickname}
+            profilePicture={player.profilePicture}
+            streak={player.streak}
             />
-
+          )}
+          
             <main className="page-content">
               <Routes>
                 <Route path="/login" element={<Login />} />
