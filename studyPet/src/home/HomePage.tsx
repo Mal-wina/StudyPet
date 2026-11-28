@@ -104,7 +104,7 @@ function HomePage() {
       {error && <p className="text-danger">{error}</p>}
 
       <section className="module-journey">
-        <div className="module-header">
+        <div className="module-journey-header">
           <h2>Module Journey</h2>
         </div>
 

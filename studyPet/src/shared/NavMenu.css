@@ -10,6 +10,8 @@
   padding: 18px 12px;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .sidebar-top {
@@ -180,7 +182,6 @@
 
 @media (max-width: 900px) {
   .sidebar {
-    width: 190px;
     padding: 14px 10px;
   }
 
@@ -195,6 +196,10 @@
 
   .profile-info h2{
     font-size: 16px;
+  }
+
+  .streak-number {
+    font-size: 20px;
   }
 
   .side-nav{
@@ -215,7 +220,6 @@
     position: fixed;
     top: 12px;
     left:12px;
-    transition: left 0.3s;
     background-color: #1D1B38;
     color: #F1D79C;
     border: 1px solid #6A4779;
@@ -228,14 +232,21 @@
     left: 180px;
   }
 
+  .mobile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+  }
+
   .sidebar {
     position: fixed;
     top: 0;
     left: -230px;
     width: 230px;
     height: 100vh;
-    transition: left 0.3s;
     z-index: 1000;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .sidebar.open {

@@ -74,7 +74,13 @@
 
 @media (max-width: 700px) {
     .modules-grid {
+        display: grid;
         grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .modules-grid .module-card {
+        width: 100%;
     }
 }
 

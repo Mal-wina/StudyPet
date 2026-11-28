@@ -31,9 +31,16 @@ function NavMenu({
         <>
         <button className={`mobile-menu ${menuOpen ? "open" : ""}`}
         onClick={() => setMenuOpen(!menuOpen)}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
         >
             <i className="bi bi-list"></i>
         </button>
+
+        {menuOpen && (
+            <div className="mobile-overlay"
+                onClick={() => setMenuOpen(false)}/> 
+        )}
 
         <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
 
