@@ -75,8 +75,8 @@ function App() {
                   <Route path="achievements" element={<AchievementsIndex />} />
                   <Route path="modules" element={<ModulePage />} />
                   <Route path="modules/:id" element={<ModuleDetails />} />
-                  <Route path="modules/:moduleId/tasks/create" element={<ModuleTaskCreate />} />
                   <Route element={<AdminRoute />}>
+                  <Route path="modules/:moduleId/tasks/create" element={<ModuleTaskCreate />} />
                   <Route path="moduletasks/:id/edit" element={<ModuleTaskEdit />} />
                   <Route path="modules/create" element={<ModuleCreate />} />
                   <Route path="modules/:id/edit" element={<ModuleEdit />} />
