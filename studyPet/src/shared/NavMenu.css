@@ -215,7 +215,6 @@
     position: fixed;
     top: 12px;
     left:12px;
-    transition: left 0.3s;
     background-color: #1D1B38;
     color: #F1D79C;
     border: 1px solid #6A4779;
@@ -226,6 +225,12 @@
 
   .mobile-menu.open {
     left: 180px;
+  }
+
+  .mobile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
   }
 
   .sidebar {

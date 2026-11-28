@@ -35,6 +35,11 @@ function NavMenu({
             <i className="bi bi-list"></i>
         </button>
 
+        {menuOpen && (
+            <div className="mobile-overlay"
+                onClick={() => setMenuOpen(false)}/> 
+        )}
+
         <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
 
                 <div className="sidebar-top">
