@@ -31,6 +31,8 @@ function NavMenu({
         <>
         <button className={`mobile-menu ${menuOpen ? "open" : ""}`}
         onClick={() => setMenuOpen(!menuOpen)}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
         >
             <i className="bi bi-list"></i>
         </button>
