@@ -115,10 +115,15 @@ function ModuleDetails(){
 
             setFeedback(newFeedback);
             setError(null);
+            // refreshes the navbar 
+            navigate(`/modules/${module.id}`, { replace: true });
+
         } catch (error) {
             console.error(error);
             setError("Could not submit answers");
+            
         }
+        
     };
 
     if (error && !module) {
@@ -174,13 +179,13 @@ function ModuleDetails(){
                 <div className="task-title">
                     <h2>Questions</h2>
 
-                    {/* add tasks */}
-
+                    {/* add tasks */} {/* only for admin role */}
+                {isAdmin && (
                     <Link to={`/modules/${module.id}/tasks/create`}
                             className='all-buttons'>
                             + Add Question
                     </Link>
-
+                )}
                 </div>
                 
                 {error && (
