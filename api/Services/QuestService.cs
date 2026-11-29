@@ -1,4 +1,3 @@
-using StudyPet.DAL;
 using StudyPet.Enums;
 using StudyPet.Models;
 using StudyPet.DAL.Repositories;
@@ -23,7 +22,7 @@ public class QuestService
     }
     public async Task<List<DailyQuest>> GetTodaysDailyQuests()
     {
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = StreakService.GetNorwayToday();
 
         var daily = await _questRepository.GetDailyQuestsForDateAsync(today);
 
@@ -62,7 +61,7 @@ public class QuestService
 
     public async Task<List<UserQuest>> GetTodaysUserQuests(string userId)
     {
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = StreakService.GetNorwayToday();
 
         var existing = await _questRepository.GetUserQuestsForDateAsync(userId, today);
 
@@ -109,7 +108,7 @@ public class QuestService
     public async Task RecordProgress(string userId, QuestType questType, int amount)
     {
 
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = StreakService.GetNorwayToday();
 
         var updatedQuests = await _questRepository.GetOpenUserQuestsByTypeAsync(userId, questType, today);
 

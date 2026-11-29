@@ -1,51 +1,54 @@
-import './Module.css'
+import "./Module.css";
 import { Link } from "react-router-dom";
-import { getAllModules } from './ModuleService';
-import { useEffect, useState } from 'react';
+import { getAllModules } from "./ModuleService";
+import { useEffect, useState } from "react";
 import type { ModuleDto } from "../types/module";
+import { useAuth } from "../auth/AuthContext";
 
 export default function ModulePage() {
-    const [modules, setModules] = useState<ModuleDto[]>([]);
+  const { user } = useAuth();
+  const isAdmin = user?.role === "Admin";
+  const [modules, setModules] = useState<ModuleDto[]>([]);
 
-    useEffect(() => {
-        const loadModules = async () => {
-            try {
-                const data = await getAllModules();
-                setModules(data);
-            } catch (error) {
-                console.error(error);
-            }
-        };
+  useEffect(() => {
+    const loadModules = async () => {
+      try {
+        const data = await getAllModules();
+        setModules(data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
 
-        loadModules();
-    }, []);
+    loadModules();
+  }, []);
 
-    return(
-    
-            <section className="modules-page">
-                    <div className="modules-page-header">
-                        <h1>Modules</h1>
-                    </div>
+  return (
+    <section className="modules-page">
+      <div className="modules-page-header">
+        <h1>Modules</h1>
+        {isAdmin && (
+          <Link to="/modules/create" className="all-buttons">
+            Add Module
+          </Link>
+        )}
+      </div>
 
-                    <div className="modules-grid">
-                        {modules.map((module, index) => (
-                            <Link
-                                key={module.id}
-                                to={`/modules/${module.id}`}
-                                className="module-card"
-                            >
-                                <span className="module-number">
-                                    {index + 1}
-                                </span>
+      <div className="modules-grid">
+        {modules.map((module, index) => (
+          <Link
+            key={module.id}
+            to={`/modules/${module.id}`}
+            className="module-card"
+          >
+            <span className="module-number">{index + 1}</span>
 
-                                <i className="bi bi-code-slash"></i>
+            <i className="bi bi-code-slash"></i>
 
-                                <p>{module.name}</p>
-                            </Link>
-                        ))}
-                    </div>
-                    
-                </section>
-
-    );
+            <p>{module.name}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
 }
