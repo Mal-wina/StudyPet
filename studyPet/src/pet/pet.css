@@ -61,7 +61,7 @@
     gap: 10px;
 }
 
-.pet-page ::deep form {
+.pet-page form {
     width: 100%;
     max-width: 500px;
     background-color: #15172E;
