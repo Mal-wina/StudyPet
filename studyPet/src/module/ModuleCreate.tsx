@@ -1,75 +1,84 @@
-import './Module.css'
+import "./Module.css";
 import { useState } from "react";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 import { createModule } from "./ModuleService";
 
-function ModuleCreate(){
-    const navigate = useNavigate();
+function ModuleCreate() {
+  const navigate = useNavigate();
 
-    const [name, setName] = useState("");
-    const [description, setDescription] = useState("");
-    const [error, setError] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-        if (!name.trim()) {
-            setError("Name is required.");
-            return;
-        }
+    const trimmedName = name.trim();
+    if (!trimmedName) {
+      setError("Name is required.");
+      return;
+    }
+    if (trimmedName.length < 3 || trimmedName.length > 100) {
+      setError("Name must be between 3 and 100 characters.");
+      return;
+    }
 
-        try {
-            await createModule({
-                name: name,
-                description: description || null
-            });
+    try {
+      await createModule({
+        name: name,
+        description: description || null,
+      });
 
-            navigate("/modules");
-        } catch (error) {
-            console.error(error);
-            setError("Could not create module");
-        }
-    };
+      navigate("/modules");
+    } catch (error) {
+      console.error(error);
+      setError(
+        error instanceof Error ? error.message : "Could not create module",
+      );
+    }
+  };
 
+  return (
+    <section className="admin-module">
+      <h1>Add Module</h1>
 
-    return(
+      {error && <p className="text-danger">{error}</p>}
 
-        <section className="admin-module">
-            <h1>Add Module</h1>
+      <form onSubmit={handleSubmit} className="admin-module-form">
+        <div>
+          <label htmlFor="module-name">Name</label>
+          <input
+            id="module-name"
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </div>
+        <div>
+          <label htmlFor="module-description">Description</label>
+          <textarea
+            id="module-description"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </div>
 
-            {error && (
-                <p className="text-danger">{error}</p>
-            )}
+        <div className="admin-buttons">
+          <button type="submit" className="all-buttons">
+            Create Module
+          </button>
 
-            <form onSubmit={handleSubmit} className="admin-module-form">
-                
-                <div>
-                    <label htmlFor="module-name">Name</label>
-                    <input id="module-name" type="text" value={name}
-                            onChange={(e) => setName(e.target.value)} 
-                    />
-                </div>
-                <div>
-                    <label htmlFor="module-description">Description</label>
-                    <textarea id="module-description" value={description}
-                            onChange={(e) => setDescription(e.target.value)} 
-                    />
-                </div>
-
-                <div className="admin-buttons">
-                    <button type="submit" className="all-buttons">
-                        Create Module
-                    </button>
-
-                    <button type="button" className="all-buttons"
-                            onClick={() => navigate("/modules")}>
-                        Cancel
-                    </button>
-                </div>
-            </form>
-        </section>
-
-    );
+          <button
+            type="button"
+            className="all-buttons"
+            onClick={() => navigate("/modules")}
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </section>
+  );
 }
 
 export default ModuleCreate;

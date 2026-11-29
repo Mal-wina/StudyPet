@@ -4,6 +4,7 @@ using StudyPet.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using StudyPet.Services;
 
 namespace StudyPet.Controllers;
 
@@ -15,18 +16,22 @@ public class PlayerController : ControllerBase
     private readonly IUserRepository _userRepository;
     private readonly IModuleRepository _moduleRepository;
     private readonly UserManager<User> _userManager;
+    private readonly StreakService _streakService;
     private readonly ILogger<PlayerController> _logger;
 
     public PlayerController(
         IUserRepository userRepository,
         IModuleRepository moduleRepository,
         UserManager<User> userManager,
-        ILogger<PlayerController> logger)
+        ILogger<PlayerController> logger,
+        StreakService streakService)
     {
         _userRepository = userRepository;
         _moduleRepository = moduleRepository;
         _userManager = userManager;
         _logger = logger;
+        _streakService = streakService;
+
     }
 
     // GET api/player
@@ -58,7 +63,7 @@ public class PlayerController : ControllerBase
             Nickname = user.Nickname,
             ProfilePicture = user.ProfilePicture,
             Wallet = user.Wallet,
-            Streak = user.Streak,
+            Streak = _streakService.GetCurrentStreak(user),
             LongestStreak = user.LongestStreak,
             Pet = user.Pet == null ? null : new PetDto
             {
