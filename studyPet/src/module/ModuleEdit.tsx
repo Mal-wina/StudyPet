@@ -45,7 +45,7 @@ function ModuleEdit(){
                 description: description || null
             });
 
-            navigate(`/modles/${id}`);
+            navigate(`/modules/${id}`);
         } catch (error) {
             console.error(error);
             setError("Could not update the module.");
@@ -70,7 +70,7 @@ function ModuleEdit(){
                     </label>
 
                     <input id="module-name" type="text" value={name} 
-                            onChange={(e => setName(e.target.validationMessage))}
+                            onChange={(e => setName(e.target.value))}
                     />
                 </div>
 

@@ -1,31 +1,43 @@
-import { NavLink, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext"
+import { getPlayer } from "../profile/ProfileService";
+import type { PlayerDto } from "../types/player";
 import "./NavMenu.css";
 
 
-interface NavMenuProps {
-    nickname: string;
-    profilePicture: string;
-    streak: number;
-}
+function NavMenu() {
 
-function NavMenu({
-    nickname, 
-    profilePicture,
-    streak
-}: NavMenuProps) {
-    
-    const { logout } = useAuth();
+    const { user, token, logout } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
     const [menuOpen, setMenuOpen] = useState(false);
+    const [player, setPlayer] = useState<PlayerDto | null>(null);
 
-    
+    // reloads after login and on every page change, so the streak will be up to date
+    useEffect(() => {
+        if (!token) return;
+
+        const loadPlayer = async () => {
+            try {
+                const data = await getPlayer();
+                setPlayer(data);
+            } catch (error) {
+                console.error("Could not load player:", error);
+            }
+        };
+
+        loadPlayer();
+    }, [token, location.key]);
 
     const handleLogout = () => {
-        logout(),
+        logout();
         navigate('/login');
-    }
+    };
+
+    // hiding navbar when: no user logged in or player data not loaded yet or data of previous user
+    if (!user || !player || player.id !== user.sub) return null;
+
 
     return (
         <>
@@ -50,10 +62,10 @@ function NavMenu({
                     </div>
 
                 <div className="profile-card">
-                    <img className="profile-picture" src={`/images/${profilePicture}`} alt="Profile picture"/>
+                    <img className="profile-picture" src={`/images/${player.profilePicture}`} alt="Profile picture"/>
                  
                     <div className="profile-info">
-                    <h2>{nickname}</h2>
+                    <h2>{player.nickname}</h2>
                  </div>  
             </div>
 
@@ -93,7 +105,7 @@ function NavMenu({
                          <div className="streak-card">
                             <h3>Study Streak</h3>
                             <div className="streak-content">
-                                <p className="streak-number">{streak}</p>
+                                <p className="streak-number">{player.streak}</p>
                                 <p className="streak-days">Days</p>
                             </div>
                         </div>
