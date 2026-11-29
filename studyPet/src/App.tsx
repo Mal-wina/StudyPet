@@ -24,6 +24,7 @@ import ModuleCreate from './module/ModuleCreate';
 import ModuleEdit from './module/ModuleEdit';
 import AdminRoute from './auth/AdminRoute';
 import ModuleTaskEdit from './moduletask/ModuleTaskEdit';
+import { useAuth } from './auth/AuthContext';
 
 
 const queryClient = new QueryClient();
@@ -31,9 +32,16 @@ const queryClient = new QueryClient();
 
 function App() {
 
+  const { token } = useAuth();
   const [player, setPlayer] = useState<PlayerDto | null>(null);
 
   useEffect(() => {
+
+    if (!token) {
+      setPlayer(null);
+      return;
+    }
+
     const LoadPlayer = async () => {
       try {
         const data = await getPlayer();
@@ -44,7 +52,7 @@ function App() {
   };
 
   LoadPlayer();
-}, []);
+}, [token]);
 
 
   return (
