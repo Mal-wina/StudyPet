@@ -279,6 +279,32 @@ public static class DbSeeder
             }
         );
 
+        // example of users and pets so the leaderboard isnt empty on first login
+        if (!await db.Users.AnyAsync(u => u.Email == "example1@example.com"))
+        {
+            var nicknames = new[] { "Calypso", "Poseidon", "Zeus", "Hera", "Athena", "Apollo", "Artemis", "Hermes", "Ares", "Demeter", "Dionysus" };
+            var petNames = new[] { "Tortellini", "Tagliatelle", "Fusilli", "Penne", "Ravioli", "Farfalle", "Rigatoni", "Gnocchi", "Linguine", "Orzo", "Macaroni" };
+            var petTypes = Enum.GetValues<PetType>();
+            var random = new Random(42);
+
+            var users = nicknames.Select((nickname, i) => new User
+            {
+                UserName = $"example{i + 1}@example.com",
+                Email = $"example{i + 1}@example.com",
+                Nickname = nickname,
+                Wallet = random.Next(0, 1000),
+                Pet = new Pet
+                {
+                    Name = petNames[i % petNames.Length],
+                    PetType = petTypes[i % petTypes.Length],
+                    WeightGrams = random.Next(1000, 12000),
+                }
+            });
+
+            db.Users.AddRange(users);
+            await db.SaveChangesAsync();
+        }
+
         if (!await db.Achievements.AnyAsync())
         {
             var achievements = new Achievement[]
