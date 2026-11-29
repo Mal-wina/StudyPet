@@ -15,3 +15,15 @@
   color: #E9DFC9;
   padding: 14px 24px;
 }
+
+.page-content:has(.pet-page) {
+  padding: 0;
+}
+
+/* responsive layout for nav menu on small screens */
+
+@media (max-width: 800px) {
+  .page-content {
+    padding-top: 80px;
+  }
+}

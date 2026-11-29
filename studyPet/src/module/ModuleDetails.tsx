@@ -2,12 +2,15 @@ import './Module.css'
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { deleteModule, getModuleById } from './ModuleService';
-import { submitAnswer } from '../moduletask/moduleTaskService';
+import { deleteTask, submitAnswer } from '../moduletask/moduleTaskService';
 import type { ModuleDetailDto } from '../types/module';
+import { useAuth } from '../auth/AuthContext';
 
 function ModuleDetails(){
     const { id } = useParams();
     const navigate = useNavigate();
+    const { user } = useAuth();
+    const isAdmin = user?.role === 'Admin';
 
     const [module, setModule] = useState<ModuleDetailDto | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -53,6 +56,32 @@ function ModuleDetails(){
         }
     };
 
+    const handleDeleteTask = async (taskId: number) => {
+        const confirmed = window.confirm("Are you sure you want to delete this question?");
+
+        if(!confirmed) return;
+
+        try {
+            await deleteTask(taskId);
+
+            setModule((currentModule) => {
+                if(!currentModule) return currentModule;
+
+                return {
+                    ...currentModule,
+                    tasks: currentModule.tasks.filter(
+                        task => task.id !== taskId
+                    )
+                };
+            });
+
+        } catch (error) {
+            console.error(error);
+            setError("Could not delete question.");
+        }
+    };
+    
+
     const handleSubmit = async (
         e: React.FormEvent<HTMLFormElement>
     ) => {
@@ -86,10 +115,15 @@ function ModuleDetails(){
 
             setFeedback(newFeedback);
             setError(null);
+            // refreshes the navbar 
+            navigate(`/modules/${module.id}`, { replace: true });
+
         } catch (error) {
             console.error(error);
             setError("Could not submit answers");
+            
         }
+        
     };
 
     if (error && !module) {
@@ -120,6 +154,7 @@ function ModuleDetails(){
                 {module.description && (
                     <p>{module.description}</p>
                 )}
+                {isAdmin && (
                 <div className="admin-options">
 
                     <Link to={`/modules/${module.id}/edit`}
@@ -135,6 +170,7 @@ function ModuleDetails(){
                             Delete Module
                         </button>
                 </div>
+                )}
             </div>
 
             {/* section with questions in each module */}
@@ -142,6 +178,14 @@ function ModuleDetails(){
             <div className="task-section">
                 <div className="task-title">
                     <h2>Questions</h2>
+
+                    {/* add tasks */} {/* only for admin role */}
+                {isAdmin && (
+                    <Link to={`/modules/${module.id}/tasks/create`}
+                            className='all-buttons'>
+                            + Add Question
+                    </Link>
+                )}
                 </div>
                 
                 {error && (
@@ -155,6 +199,8 @@ function ModuleDetails(){
                     <form onSubmit={handleSubmit}>
 
                     <div className='task-list'>
+                
+                {/* section with feedback class for submitted answers */}
 
                         {module.tasks
                             .slice()
@@ -172,10 +218,10 @@ function ModuleDetails(){
                                     feedbackClass = "question-incorrect";
                                 }
 
+                            {/* questions for quiz */ }
+
                             return(
-                            .sort((a, b) => a.sortOrder - b.sortOrder)
-                            .map((task) => (
-                                
+
                                 <div className={`task-card ${feedbackClass}`} key={task.id}>
                                     <h3>Question {task.sortOrder}</h3>
 
@@ -216,29 +262,33 @@ function ModuleDetails(){
                                     )}
 
                                     
-
+                                  {isAdmin && (    
                                     <div className='task-card-buttons'>
+
                                         <Link to={`/moduletasks/${task.id}/edit`}
                                             className='task-button'>
                                                 Edit
                                         </Link>
 
-                                        <Link to={`/moduletasks/${task.id}/delete`}
+                                        <button type="button" onClick={() => handleDeleteTask(task.id)}
                                             className='task-button task-delete-button'>
                                                 Delete
-                                        </Link>
+                                        </button>
 
                                     </div>
+                                  )}
                                 </div>
                             );
                         })}
                     </div>
+
+              {!isAdmin && (      
                 <div className='submit-quiz'>
                     <button className='all-buttons' type="submit">
                         Submit Answers
                     </button>
-            </div>
-
+                </div>
+              )}
         </form>
         )}
 

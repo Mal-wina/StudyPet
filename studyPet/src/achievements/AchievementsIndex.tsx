@@ -9,7 +9,9 @@ const typeFilters = [
         { value: "StreakDays", label: "Streak"},
         { value: "FeedCount", label: "Feed Count"},
         { value: "QuestsClaimed", label: "Daily Quests"},
-        { value: "ModulesCompleted", label: "Modules"}
+        { value: "ModulesCompleted", label: "Modules"},
+        { value: "FirstTryCorrect", label: "First Try"},
+        { value: "TasksCompleted", label: "Tasks Completed"}
 ];
 
 function AchievementsIndex(){

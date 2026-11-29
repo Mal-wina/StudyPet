@@ -1,4 +1,4 @@
-import type { moduleTaskDto, submitAnswersDto, submitResultDto, moduleTaskAdminDto, difficultyDto } from "../types/moduleTask";
+import type { submitAnswersDto, submitResultDto, moduleTaskAdminDto, difficultyDto } from "../types/moduleTask";
 import { API_URL, getAuthHeaders } from "../shared/apiHelpers";
 
 
@@ -16,18 +16,19 @@ export async function submitAnswer(answer: submitAnswersDto): Promise<submitResu
 }
 
 export async function createModuleTask(dto: moduleTaskAdminDto): Promise<moduleTaskAdminDto> {
-    const response = await fetch(`${API_URL}/api/moduletask/create`,{
+    const response = await fetch(`${API_URL}/api/moduletask`,{
         method: 'POST',
         headers: getAuthHeaders(),
         body: JSON.stringify(dto)
     });
     if (!response.ok) {
-    throw new Error(`Create failed: ${response.status}`);
+        const message = await response.text();
+        throw new Error( message || `Create failed: ${response.status}`);
     }
     return response.json();
 }
 
-export async function getTask(id: number): Promise<moduleTaskDto> {
+export async function getTask(id: number): Promise<moduleTaskAdminDto> {
     const response = await fetch(`${API_URL}/api/moduletask/${id}`,{
         headers: getAuthHeaders()
     });
@@ -44,7 +45,8 @@ export async function updateTask(id: number, dto: moduleTaskAdminDto): Promise<m
         body: JSON.stringify(dto)
     });
     if (!response.ok) {
-    throw new Error(`updateTask failed: ${response.status}`);
+        const message = await response.text();
+        throw new Error(message || `updateTask failed: ${response.status}`);
     }
     return response.json();
 }
@@ -55,7 +57,7 @@ export async function deleteTask(id: number): Promise<void> {
         headers: getAuthHeaders()
     });
     if (!response.ok) {
-    throw new Error(`getTask failed: ${response.status}`);
+    throw new Error(`deleteTask failed: ${response.status}`);
     }
 }
 

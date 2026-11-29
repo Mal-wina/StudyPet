@@ -90,6 +90,10 @@
     font-weight: 800;
 }
 
+.back-to-login p {
+    color: #F1D79C;
+}
+
 .profile-picture-choice {
     display: flex;
     gap: 12px;
@@ -112,6 +116,16 @@
 
 .profile-picture-choice input:checked + img {
     border-color: #E0A93B;
+}
+
+.account-buttons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.account-buttons .all-buttons {
+    margin: 0;
 }
 
 /* responsive design */

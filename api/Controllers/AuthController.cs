@@ -110,7 +110,7 @@ public class AuthController : ControllerBase
             expires: DateTime.UtcNow.AddMinutes(120), // Token expiration time set to 120 minutes
             signingCredentials: credentials); // Signing the token with the specified credentials
 
-         _logger.LogInformation("[AuthAPIController] JWT token created for {Email}", user.Email);
+         _logger.LogInformation("[AuthController] JWT token created for {Email}", user.Email);
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 }

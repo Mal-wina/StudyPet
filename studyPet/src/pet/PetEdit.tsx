@@ -15,7 +15,7 @@ function PetEdit(){
     useEffect(() => {
     getCurrentPet()
     .then((data) => { setPet(data);
-                    setName(data.name);
+                    setName(data?.name ?? '');
     })
     .catch((err) => setError(err instanceof Error ? err.message : 'Something went wrong'))
     .finally(() => setLoading(false));
