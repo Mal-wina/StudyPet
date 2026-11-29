@@ -31,6 +31,7 @@ function ProfileIndex(){
 
         try {
             await feedPet(petId);
+            // fetch player again so coins and pet weight update
             const updatedPlayer = await getPlayer();
             setPlayer(updatedPlayer);
         } catch (error) {

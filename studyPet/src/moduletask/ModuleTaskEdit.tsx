@@ -33,7 +33,8 @@ function ModuleTaskEdit(){
     const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
     const [error, setError] = useState<string | null>(null);
     const [isSaving, setIsSaving] = useState(false);
-
+    
+    //so form is filled with text and difficulty when it opens
     useEffect(() => {
         const loadTask = async () => {
             if (!id) return;
