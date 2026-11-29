@@ -30,12 +30,12 @@
     font-size: 15px;
 }
 
-.form-group input,
-.form-group textarea {
+.form-group input
+ {
     padding: 6px 8px;
     border-radius: 5px;
     border: 1px solid #6A4779;
-    color: #F3E8D0;
+    color: #F1D79C;
     font-family: inherit;
 }
 

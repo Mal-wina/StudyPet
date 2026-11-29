@@ -22,7 +22,8 @@ export async function createModuleTask(dto: moduleTaskAdminDto): Promise<moduleT
         body: JSON.stringify(dto)
     });
     if (!response.ok) {
-    throw new Error(`Create failed: ${response.status}`);
+        const message = await response.text();
+        throw new Error( message || `Create failed: ${response.status}`);
     }
     return response.json();
 }
@@ -44,7 +45,8 @@ export async function updateTask(id: number, dto: moduleTaskAdminDto): Promise<m
         body: JSON.stringify(dto)
     });
     if (!response.ok) {
-    throw new Error(`updateTask failed: ${response.status}`);
+        const message = await response.text();
+        throw new Error(message || `updateTask failed: ${response.status}`);
     }
     return response.json();
 }

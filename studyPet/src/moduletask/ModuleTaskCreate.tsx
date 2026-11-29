@@ -73,7 +73,7 @@ function ModuleTaskCreate() {
             navigate(`/modules/${moduleId}`);
         } catch(error) {
             console.error(error);
-            setError("Could not create question.");
+            setError( error instanceof Error ? error.message : "Could not create question.");
         }
     };
 

@@ -56,6 +56,14 @@ public class ModuleTaskController : ControllerBase
             return BadRequest("Module does not exist");
         }
 
+        var duplicate = await _moduleTaskRepository.SortOrderExistsAsync(
+            dto.ModuleId, dto.SortOrder);
+
+        if (duplicate)
+        {
+            return BadRequest("This question number already exists in this module.");
+        }
+
         var task = new ModuleTask
         {
             ModuleId = dto.ModuleId,
@@ -161,6 +169,15 @@ public class ModuleTaskController : ControllerBase
             _logger.LogError("[ModuleTaskController] Task not found for TaskId {TaskId}", id);
             return NotFound("Task not found");
         }
+
+        var duplicate = await _moduleTaskRepository.SortOrderExistsAsync(
+                existing.ModuleId, dto.SortOrder, id);
+
+            if(duplicate)
+        {
+            return BadRequest("This question number already exists in this module.");
+        }
+
 
         existing.DifficultyId = dto.DifficultyId;
         existing.Question = dto.Question;
