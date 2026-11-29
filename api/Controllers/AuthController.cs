@@ -11,6 +11,8 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace StudyPet.Controllers;
 
+// Adapted from the course demo "Demo-react-10-authentication-frontend" by Baifan Zhou (ITPE3200, OsloMet)
+
 [ApiController]
 [Route("api/[controller]")]
 public class AuthController : ControllerBase 
