@@ -24,7 +24,6 @@ import ModuleCreate from './module/ModuleCreate';
 import ModuleEdit from './module/ModuleEdit';
 import AdminRoute from './auth/AdminRoute';
 import ModuleTaskEdit from './moduletask/ModuleTaskEdit';
-import { useAuth } from './auth/AuthContext';
 
 
 const queryClient = new QueryClient();
@@ -32,16 +31,9 @@ const queryClient = new QueryClient();
 
 function App() {
 
-  const { token } = useAuth();
   const [player, setPlayer] = useState<PlayerDto | null>(null);
 
   useEffect(() => {
-
-    if (!token) {
-      setPlayer(null);
-      return;
-    }
-
     const LoadPlayer = async () => {
       try {
         const data = await getPlayer();
@@ -52,7 +44,7 @@ function App() {
   };
 
   LoadPlayer();
-}, [token]);
+}, []);
 
 
   return (
@@ -83,8 +75,8 @@ function App() {
                   <Route path="achievements" element={<AchievementsIndex />} />
                   <Route path="modules" element={<ModulePage />} />
                   <Route path="modules/:id" element={<ModuleDetails />} />
-                  <Route path="modules/:moduleId/tasks/create" element={<ModuleTaskCreate />} />
                   <Route element={<AdminRoute />}>
+                  <Route path="modules/:moduleId/tasks/create" element={<ModuleTaskCreate />} />
                   <Route path="moduletasks/:id/edit" element={<ModuleTaskEdit />} />
                   <Route path="modules/create" element={<ModuleCreate />} />
                   <Route path="modules/:id/edit" element={<ModuleEdit />} />
