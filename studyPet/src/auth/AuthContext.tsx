@@ -51,7 +51,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
         const { token } = await authService.login(credentials);
         localStorage.setItem('token', token);
         const decodedUser: User = jwtDecode(token);
-        console.log(token); //use only for debugging
         setUser(decodedUser);
         setToken(token);
     };

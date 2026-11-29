@@ -24,7 +24,6 @@ export const login = async (credentials: LoginDto): Promise<AuthResponse> => {
         const errorData = await response.json().catch(() => null);
         throw new Error(errorData?.message || 'Login failed. Please check your credentials.');
     }
-    console.log(response); //remove
     return response.json();
 };
 
