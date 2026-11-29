@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from './AuthContext'
 import './Account.css'
 
+// Adapted from the course demo "Demo-react-10-authentication-frontend" by Baifan Zhou (ITPE3200, OsloMet)
+
 function LoginPage(){
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');

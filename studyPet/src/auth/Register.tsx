@@ -4,6 +4,8 @@ import type { RegisterDto } from '../types/auth'
 import * as authService from './AuthService'
 import './Account.css'
 
+// Adapted from the course demo "Demo-react-10-authentication-frontend" by Baifan Zhou (ITPE3200, OsloMet)
+
 function RegisterPage(){
     const [formData, setFormData] = useState<RegisterDto>({
         username: '',

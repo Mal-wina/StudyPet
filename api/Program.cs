@@ -12,15 +12,15 @@ using Serilog;
 using Serilog.Events;
 using System.Text.Json.Serialization;
 
+// Adapted from the course demo "Demo-react-10-authentication-frontend" by Baifan Zhou (ITPE3200, OsloMet).
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers().AddJsonOptions(options =>
-    options.JsonSerializerOptions.ReferenceHandler =  // Prevents circular reference exceptions
+    options.JsonSerializerOptions.ReferenceHandler = 
         System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles);
 
-builder.Services.AddOpenApi();  // 2. Native .NET OpenAPI Support
-
+builder.Services.AddOpenApi();  
 builder.Services.AddDbContext<StudyPetDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("StudyPetDbContextConnection")));
 
@@ -68,25 +68,25 @@ builder.Services.AddAuthentication(options =>
 .AddJwtBearer(options =>
 {
     options.SaveToken = true;
-    options.RequireHttpsMetadata = false; // Set to true in production
+    options.RequireHttpsMetadata = false;
     options.TokenValidationParameters = new TokenValidationParameters()
     {
-        ValidateIssuer = true, // Validate the token issuer is correct
-        ValidateAudience = true, // Validate the token reciepient is correct
-        ValidateLifetime = true, // Validate the token has not expired
-        ValidateIssuerSigningKey = true, // Validate the JWT signature
-        ValidIssuer = builder.Configuration["Jwt:Issuer"], // Reading the issuer of the token
-        ValidAudience = builder.Configuration["Jwt:Audience"], // Reading the audience for the token
+        ValidateIssuer = true, 
+        ValidateAudience = true, 
+        ValidateLifetime = true, 
+        ValidateIssuerSigningKey = true, 
+        ValidIssuer = builder.Configuration["Jwt:Issuer"], 
+        ValidAudience = builder.Configuration["Jwt:Audience"], 
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(
             builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT key not found in configuration.")
         ))
     };
 });
 
-builder.Services.AddCors(options => // CORS Policy for React Frontend Integration
+builder.Services.AddCors(options => 
 {
     options.AddPolicy("CorsPolicy", policy =>
-        policy.SetIsOriginAllowed(origin => new Uri(origin).Host == "localhost") // Allows any port on localhost
+        policy.SetIsOriginAllowed(origin => new Uri(origin).Host == "localhost") 
               .AllowAnyMethod().AllowAnyHeader().AllowCredentials());
 });
 
@@ -105,8 +105,8 @@ using (var scope = app.Services.CreateScope())
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi(); // Serve modern OpenAPI document endpoint (/openapi/v1.json)
-    app.MapScalarApiReference();   // interactive API page
+    app.MapOpenApi(); 
+    app.MapScalarApiReference();   
 }
 
 app.UseCors("CorsPolicy");
