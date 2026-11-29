@@ -61,15 +61,7 @@
     gap: 10px;
 }
 
-.pet-page form {
-    width: 100%;
-    max-width: 500px;
-    background-color: #15172E;
-    border: 1px solid #6A4779;
-    border-radius: 7px;
-    padding: 25px;
-    box-sizing: border-box;
-}
+
 
 .form-group {
     display: flex;
