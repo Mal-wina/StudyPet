@@ -8,6 +8,8 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using Serilog;
+using Serilog.Events;
 using System.Text.Json.Serialization;
 
 
@@ -25,6 +27,20 @@ builder.Services.AddDbContext<StudyPetDbContext>(options =>
 builder.Services.AddIdentity<User, IdentityRole>()
     .AddEntityFrameworkStores<StudyPetDbContext>()
     .AddDefaultTokenProviders();
+
+
+builder.Services.AddSerilog((services, LoggerConfiguration) =>
+{
+    LoggerConfiguration
+        .MinimumLevel.Information()
+        .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
+        .WriteTo.Console()
+        .WriteTo.File($"Logs/app_{DateTime.Now:yyyyMMdd_HHmmss}.log")
+        //Filter out Information-level EF database execution logs
+        .Filter.ByExcluding(e => e.Properties.TryGetValue("SourceContext", out var value) &&
+                                e.Level == LogEventLevel.Information &&
+                                e.MessageTemplate.Text.Contains("Executed DbCommand"));
+});
 
 builder.Services.AddScoped<QuestService>();
 builder.Services.AddScoped<AchievementService>();
