@@ -20,4 +20,6 @@ public interface IModuleTaskRepository
 
     Task<bool> DeleteModuleTaskAsync(int id);
 
+    Task<bool> SortOrderExistsAsync(int moduleId, int sortOrder, int? excludeId = null);
+
 }

@@ -138,5 +138,22 @@ public class ModuleTaskRepository : IModuleTaskRepository
 
     }
 
+    public async Task<bool> SortOrderExistsAsync(int moduleId, int sortOrder, int? excludeId = null)
+    {
+        try
+        {
+            return await _db.ModuleTasks.AnyAsync(t => 
+            t.ModuleId == moduleId &&
+            t.SortOrder == sortOrder &&
+            (excludeId == null || t.Id != excludeId));
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "[ModuleTaskRepository] Failed to check SortOrder {SortOrder} for ModuleId {ModuleId}",
+            sortOrder, moduleId);
+
+            throw;
+        }
+    }
 
 }
