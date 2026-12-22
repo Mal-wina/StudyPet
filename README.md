@@ -207,19 +207,6 @@ to the authenticated user's permissions.
 Administrative functionality is separated from
 regular student functionality.
 
-## Automated testing
-
-The backend includes 12 automated unit tests
-implemented using xUnit.
-
-Automated testing is used to verify backend
-functionality and improve application reliability.
-
-Run the tests with:
-
-```bash
-dotnet test
-```
 
 ## Getting started
 
